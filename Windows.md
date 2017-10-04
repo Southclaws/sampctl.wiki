@@ -1,0 +1,15 @@
+Installing `sampctl` on Windows is a simple task. I use the beautifully simple scoop.sh app manager (it's like `apt-get` for Windows).
+
+Installing scoop is a one-liner:
+
+```powershell
+iex (new-object net.webclient).downloadstring('https://get.scoop.sh')
+```
+
+And installing `sampctl` is another one-liner:
+
+```powershell
+scoop bucket add southclaws https://github.com/Southclaws/scoops.git; scoop install sampctl
+```
+
+You can then run `sampctl` from PowerShell, CMD, git-bash, etc. but you will need to restart any open terminals if you installed scoop for the first time so it is loaded into the `PATH` environment variable properly.
