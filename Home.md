@@ -1,5 +1,3 @@
-# `sampctl` Wiki
-
 Here, you'll find all relevant documentation from installation to basic and advanced usage.
 
 ## Installation
