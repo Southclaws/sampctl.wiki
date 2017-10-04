@@ -1,0 +1,3 @@
+I'll write this properly when my Macbook arrives and I get a chance to test...
+
+basically, use Brew install, the formula is in the repo.
