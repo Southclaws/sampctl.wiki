@@ -1,0 +1,1 @@
+`samp.json` schema reference.
