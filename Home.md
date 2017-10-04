@@ -9,5 +9,5 @@ Here, you'll find all relevant documentation from installation to basic and adva
 ## Usage
 
 - [Commands](Commands)
-- [`samp.json` Reference](samp.json Reference)
+- [`samp.json` Reference](ConfigReference)
 - [Containers](Containers)
