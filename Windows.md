@@ -12,4 +12,6 @@ And installing `sampctl` is another one-liner:
 scoop bucket add southclaws https://github.com/Southclaws/scoops.git; scoop install sampctl
 ```
 
+*if you're __extra lazy__ you can concatenate those two lines into one, separated by a `;`!*
+
 You can then run `sampctl` from PowerShell, CMD, git-bash, etc. but you will need to restart any open terminals if you installed scoop for the first time so it is loaded into the `PATH` environment variable properly.
