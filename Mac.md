@@ -1,3 +1,13 @@
-I'll write this properly when my Macbook arrives and I get a chance to test...
+To install on Mac, ensure you have [Homebrew](https://brew.sh/) installed.
 
-basically, use Brew install, the formula is in the repo.
+First, add the `sampctl` tap:
+
+```bash
+brew tap Southclaws/sampctl https://github.com/Southclaws/sampctl
+```
+
+Then install `sampctl`:
+
+```bash
+brew install sampctl
+```
