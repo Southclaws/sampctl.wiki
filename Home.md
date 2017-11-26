@@ -6,8 +6,12 @@ Here, you'll find all relevant documentation from installation to basic and adva
 - [Windows](Windows)
 - [Mac](Mac)
 
-## Usage
+## Quick Start
 
-- [Commands](Commands)
+- [Quick Start for Packages](Packages)
+- [Quick Start for Servers](Servers)
+
+## Reference
+
 - [`samp.json` Reference](samp.json-Reference)
 - [Containers](Containers)
