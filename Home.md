@@ -2,16 +2,22 @@ Here, you'll find all relevant documentation from installation to basic and adva
 
 ## Installation
 
+Installation is a quick and easy process on all platforms.
+
 - [Linux (Debian/Ubuntu)](Linux)
 - [Windows](Windows)
 - [Mac](Mac)
 
 ## Quick Start
 
+Learn the basics through quick tutorials.
+
 - [Quick Start for Packages](Packages)
 - [Quick Start for Servers](Servers)
 
 ## Reference
+
+Additional information for using the tool.
 
 - [`samp.json` Reference](samp.json-Reference)
 - [Containers](Containers)
