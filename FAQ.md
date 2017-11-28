@@ -69,3 +69,23 @@ This also works fine with versioned dependencies:
 On GitHub, while browsing a repository you can [hit the `t` key to open the file finder](https://help.github.com/articles/using-keyboard-shortcuts/#source-code-browsing) and [type in `.inc`](https://imgur.com/a/vvWz8) to search for include files.
 
 If the include file is not present in the repository, unfortunately there is nothing sampctl can do! You must pester the repository maintainer to include the Pawn library in the repository (this is good practice anyway). Link them to this section by clicking the 🔗 above and copying the URL!
+
+---
+
+## Maintenance and Updates
+
+---
+
+### How do I update sampctl?
+
+#### Windows
+
+Simply run `scoop update` followed by `scoop update sampctl`, more info: https://github.com/lukesampson/scoop/wiki/Quick-Start#updating-scoop
+
+#### OSX
+
+Simply run `brew update` followed by `brew upgrade sampctl`, more info: https://docs.brew.sh/FAQ.html
+
+#### Linux
+
+Simply run the [installation process](Linux) again.
