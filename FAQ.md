@@ -66,6 +66,6 @@ This also works fine with versioned dependencies:
 
 #### Can't find the .inc?
 
-On GitHub, while browsing a repository you can hit the `t` key and type in `.inc` to find include files.
+On GitHub, while browsing a repository you can [hit the `t` key to open the file finder](https://help.github.com/articles/using-keyboard-shortcuts/#source-code-browsing) and [type in `.inc`](https://imgur.com/a/vvWz8) to search for include files.
 
 If the include file is not present in the repository, unfortunately there is nothing sampctl can do! You must pester the repository maintainer to include the Pawn library in the repository (this is good practice anyway). Link them to this section by clicking the 🔗 above and copying the URL!
