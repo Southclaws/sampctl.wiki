@@ -1,8 +1,10 @@
 This is a collection of common pitfalls encountered while using sampctl. Hopefully this document remains small as weird UX issues should be fixed in the tool itself. However, some things can't be fixed with code and are just a side effect of learning a new tool. Hopefully this document will help you get up and running with sampctl with no more questions!
 
+## Common `sampctl package build` Errors
+
 ---
 
-## `fatal error 100: cannot read from file: "a_samp"`
+### `fatal error 100: cannot read from file: "a_samp"`
 
 So sampctl downloads and installs its own Pawn compiler (Zeex version) into `~/.samp/pawn/<version>` it does not have its own includes because the **compiler** and the **SA:MP includes** are _separate_ things that do not depend on each other. Compilers are released on a completely separate cycle to SA:MP versions (and, in-turn, SA:MP includes).
 
@@ -34,7 +36,7 @@ It also has version tags so for example, 0.3.8 comes out and you might still use
 
 ---
 
-## `fatal error 100: cannot read from file: (some plugin such as Zeex/samp-plugin-crashdetect)`
+### `fatal error 100: cannot read from file` with some plugin such as Zeex/samp-plugin-crashdetect)
 
 Some libraries (especially plugins) often store their .inc files in a subdirectory. For example, check the [Zeex/samp-plugin-crashdetect](https://github.com/Zeex/samp-plugin-crashdetect) repository, the .inc file is actually in the [`./includes/`](https://github.com/Zeex/samp-plugin-crashdetect/tree/master/include) subdirectory.
 
