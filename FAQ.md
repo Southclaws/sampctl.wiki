@@ -36,9 +36,9 @@ It also has version tags so for example, 0.3.8 comes out and you might still use
 
 ---
 
-### `fatal error 100: cannot read from file` with some plugin such as Zeex/samp-plugin-crashdetect)
+### `fatal error 100: cannot read from file` with plugins such as crashdetect and YSF
 
-Some libraries (especially plugins) often store their .inc files in a subdirectory. For example, check the [Zeex/samp-plugin-crashdetect](https://github.com/Zeex/samp-plugin-crashdetect) repository, the .inc file is actually in the [`./includes/`](https://github.com/Zeex/samp-plugin-crashdetect/tree/master/include) subdirectory.
+Some libraries (especially plugins) often store their .inc files in a subdirectory. For example, check the [Zeex/samp-plugin-crashdetect](https://github.com/Zeex/samp-plugin-crashdetect) repository, the .inc file is actually in the [`./includes/`](https://github.com/Zeex/samp-plugin-crashdetect/tree/master/include) subdirectory. Another example is kurta999's YSF, the include is actually buried deep in [`./sampsvr_files/pawno/include`](https://github.com/kurta999/YSF/tree/YSF_/sampsvr_files/pawno/include)!
 
 This is easily solved, simply add the path relative to the repository root to the dependency string:
 
