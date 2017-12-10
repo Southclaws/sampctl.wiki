@@ -11,14 +11,11 @@ language: cpp
 sudo: enabled
 install:
 - curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-deb.sh | sh
-jobs:
-  include:
-    - stage: ensure
-      script: sampctl package ensure
-    - stage: build
-      script: sampctl package build
-    - stage: test
-      script: sampctl package run
+- sudo dpkg --add-architecture i386
+- sudo apt update && sudo apt install -y g++-multilib
+script:
+- sampctl package ensure
+- sampctl package build
 ```
 
-This config includes three job stages: the ensure stage which downloads dependencies, the build stage which compiles the script and the run stage which you would use to run tests.
+The `install` section simply installs `sampctl`, activates 32 bit architecture for `dpkg` and installs `g++-multilib` to enable executing 32 bit binaries (for the compiler).
