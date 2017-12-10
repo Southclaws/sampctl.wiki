@@ -21,5 +21,5 @@ Additional information for using the tool.
 
 - [`samp.json` Reference](samp.json-Reference)
 - [Containers](Containers)
-- [Continuous Integration](Continuous Integration)
+- [Continuous Integration](Continuous-Integration)
 - [Frequently Asked Questions](FAQ)
