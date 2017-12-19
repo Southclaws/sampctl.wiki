@@ -1,27 +1,16 @@
-Writing a Pawn Package is a simple job, this document contains two main sections:
+Writing a Pawn Package is a simple job, there is a template for a package with all the files you need in [this repo](https://github.com/Southclaws/pawn-package-template).
 
-- [Writing a Package From Scratch](#from-scratch)
-- [Turning an Existing Project into a Package](#existing-project)
+This starting-point will be integrated into the sampctl tool in future via `sampctl package init`.
 
-# From Scratch
+---
 
-If you are starting a new library, simply clone [this repo](https://github.com/Southclaws/pawn-package-template) as a starting point:
+Whether you're writing a new library form scratch or turning an existing project into a package, it's a pretty simple and quick job. This document contains all the information you need to create and maintain a Pawn Package.
 
-```
-mkdir my-new-pawn-package
-cd my-new-pawn-package
-git clone https://github.com/Southclaws/pawn-package-template .
-rm -rf .git
-git init
-```
-
-This process will integrated into the sampctl tool in future via `sampctl package init`.
-
-# Existing Project
-
-An existing project should be pretty simple to turn into a Pawn Package.
+## First Steps
 
 The first step is to create a `pawn.json` or `pawn.yaml` file - it doesn't matter which format you choose, just pick your preferred format. If you've never used either, JSON is probably easier to read.
+
+Your library *probably* uses the default SA:MP includes in some way, so I've included them below.
 
 If you chose `pawn.json` then write this as the contents:
 
@@ -132,3 +121,21 @@ That's it.
 That's literally it.
 
 No more "how to install: download the inc, copy the inc into your pawno/includes, do a bunch of stuff, make sure you have YSI installed, make sure you have this other library installed, make sure you're using this plugin in your server.cfg, oh if you're on linux don't forget the .so on the plugins line" pure simplicity.
+
+## Maintaining Your Package
+
+### Versioning
+
+The `dependencies` field allows versions to be specified. For more information on this, please read the [Dependencies](Dependencies) page.
+
+sampctl uses [Git Tags - or GitHub Releases](https://help.github.com/categories/releases/) to specify versions of libraries. In order to tag your library at a specific version (similar to how Incognito does with the [Streamer Plugin](https://github.com/samp-incognito/samp-streamer-plugin/releases))
+
+In order to create a tag, use the git command line:
+
+```bash
+git tag 1.0.0
+```
+
+Or use the GitHub releases feature to create a release (which also creates a tag).
+
+Be sure to use [semantic versioning!](https://semver.org)
