@@ -25,7 +25,7 @@ Since I (@Southclaws) developed sampctl, I have naturally attempted to spearhead
 
 The following list is a collection of "good examples" of Pawn Packages for reference:
 
-- [Scavenge and Survive](/Southclaws/ScavengeSurvive) - this is a gamemode package, it also contains a `samp.json` file!
+- [Scavenge and Survive](/Southclaws/ScavengeSurvive) - this is a gamemode package, it also contains a `samp.json` file. It's also undergoing a massive re-structuring so don't attempt to build it yet!
 - [Scavenge and Survive Packages](/ScavengeSurvive) - this GitHub account contains all the packages that support the Scavenge and Survive gamemode. Every single one of these repositories is an actively maintained and up-to-date package. A lot of these packages depend on each other, providing a great example of a dependency tree.
 - [RIDE-2DAY/TrafficLights](/RIDE-2DAY/TrafficLights)
 - [RIDE-2DAY/vSync](/RIDE-2DAY/vSync)
