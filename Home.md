@@ -21,6 +21,8 @@ Additional information for using the tool.
 
 - [`pawn.json`/`pawn.yaml` Reference](Package-Definition-Reference)
 - [`samp.json`/`samp.yaml` Reference](Runtime-Configuration-Reference)
+- [Packages](Packages)
+- [Dependencies](Dependencies)
 - [Containers](Containers)
 - [Continuous Integration](Continuous-Integration)
 - [Frequently Asked Questions](FAQ)
