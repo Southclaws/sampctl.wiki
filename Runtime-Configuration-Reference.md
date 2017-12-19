@@ -1,4 +1,6 @@
-If your current directory has a JSON file named `samp.json`, the values will be used to generate a `server.cfg` file.
+A *Runtime Configuration* is a `samp.json` or `samp.yaml` file - whichever you prefer. It's a JSON or YAML version of the `server.cfg` file you are already familiar with.
+
+If your server directory has a Runtime Configuration file in it, the values will be used to generate a `server.cfg` file when you use `sampctl server run` or `sampctl server ensure`.
 
 The setting key names are the exact same as [the `server.cfg` settings](http://wiki.sa-mp.com/wiki/Server.cfg) the only difference is how the `gamemodes` settings are handled.
 
