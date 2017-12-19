@@ -99,3 +99,74 @@ If `args` is set, the default is completely ignored so if you just want to add a
 `includes` is a list of *directories* not a list of *files*. Each item in this list translates directly to a `-i` flag being passed to the compiler. This is useful if you want to specify a custom dependency that is not available on GitHub but still include it via `#include <file>` instead of `#include "file"`.
 
 `constants` allows you to pass compile-time constants. These are the same as adding `#define SOMETHING` to the top of your script. For example, you could have two builds, one that defines `MAX_PLAYERS` as 1000 and one that defines it as 10 just for development purposes which would speed up build times.
+
+---
+
+## `runtime`
+
+This is a Runtime Configuration and is just an instance of a `samp.json`/`samp.yaml` structure. For reference, the [Runtime Configuration Reference](Runtime-Configuration-Reference) page.
+
+This is when you want to pass custom runtime configuration for a `sampctl package run`. The main use-case for this is defining plugins so you can test libraries that depend on plugins.
+
+If you're writing a gamemode, you probably don't need to use this and can just stick with using `samp.json`/`samp.yaml` for your runtime configuration. This is aimed at library developers to give them an easy way of testing with a plugin.
+
+For example, if you wrote a library that had the Streamer plugin as a dependency, your Package Definition would look like this:
+
+```json
+{
+    "entry": "test.pwn",
+    "output": "test.amx",
+    "dependencies": [
+        "Southclaws/samp-stdlib",
+        "samp-incognito/samp-streamer-plugin:2.8.2"
+    ],
+    "runtime": {
+        "plugins": [
+            "samp-incognito/samp-streamer-plugin:2.8.2"
+        ]
+    }
+}
+```
+
+Notice how the same dependency string can be used for the `dependencies` field (for the include file) and the `plugins` field for executing the code. And as long as plugin maintainers keep their GitHub tags and releases up to date, you can use the same version tag too.
+
+---
+
+## Resources
+
+Resources is a special field for plugin maintainers only. This allows a plugin developer to declare that their library also contains some additional files necessary for running the built `.amx` that uses their `.inc` file.
+
+This has the following structure:
+
+```json
+{
+    "name": "a regular expression to match the filename of a GitHub release",
+    "platform": "either windows or linux",
+    "archive": "a boolean indicating whether or not the file is an archive or just the binary itself",
+    "includes": ["list of paths to directories that contain .inc files (only if the resource is an archive)"],
+    "plugins": ["list of plugin binaries - either .so or .dll (only if the resource is an archive)"],
+    "files": {"any additional files (only if the resource is an archive)"}
+}
+```
+
+The `name` is important, it must be a valid regular expression and it must match at least one filename from GitHub releases. This is used to find the correct file to download for the given `platform`. Some plugins (such as the streamer) release all their binaries in a single .zip so it's fine if two resource fields point to the same file. Please see the [Streamer Plugin Package Definition](https://github.com/sampctl/plugins/blob/master/samp-incognito-samp-streamer-plugin.json) for an example.
+
+`platform` is simply the platform that this resource is for. Most plugins should have *exactly* two resource objects, one for `linux` and one for `windows`.
+
+`archive` if false means that the resource just points to a raw .so or .dll file and it can simply be automatically downloaded to the `plugins` directory without any hassle. If it's true, the next few fields are necessary to tell sampctl where in the archive the plugin files and any other important things exist.
+
+`includes` is not actually used by `sampctl server *` commands but actually by `sampctl package ensure` - it's used for plugins that release their .inc files inside the release archives instead of on the repository itself. If your .inc file is simply kept in the repository, this field is not necessary.
+
+`plugins` is a list of files inside the archive that are plugin files. Most plugins should only list one file, and depending on the `platform` this file should be an `.so` for `linux` and a `.dll` for `windows`.
+
+`files` is any other necessary files. This is rarely ever needed. An example of this is the MySQL plugin, it requires the `log-core` dynamic library in order to run. The structure of this field is simply a string-to-string map where the left side are paths *inside* the archive and the right side are paths *outside* relative to the server root:
+
+```json
+{
+    "files": {
+        "log-core.so": "log-core.so"
+    }
+}
+```
+
+Here, the `log-core.so` file is simply kept in the root of the archive, and it's target location is the root of the server runtime directory.
