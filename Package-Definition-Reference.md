@@ -70,4 +70,32 @@ This package depends on `samp-stdlib` maintained by `Southclaws` and the `md-sor
 
 For more information on dependencies, please read the [Dependencies](Dependencies) page.
 
-## 
+## `builds`
+
+Builds allows complete customisation of builds for packages. By default, when you run `sampctl package build`, sampctl will choose some default settings based on the standards that the SA:MP community have adopted. This includes:
+
+- Compiler version 3.10.4 by @Zeex
+- Arguments: `-;+`, `-(+`, `-\+`, `-d3`, `-Z+`
+
+The `builds` field is an array of Build Configurations which have the following structure:
+
+```json
+{
+    "name": "the name of the build configuration",
+    "version": "the compiler version to use - default is the latest release of Zeex/pawn",
+    "workingDir": "the working directory - default is the same directory as the Package Definition file",
+    "args": ["list of arguments such as -l, -a, -d3, etc"],
+    "input": "input .pwn file - overrides the `entry` field of the Package Definition",
+    "output": "output .amx file - overrides the `output` field of the Package Definition",
+    "includes": ["list of additional include directories to be turned in to -i arguments"],
+    "constants": {"list of constant definitions"}
+}
+```
+
+The `name` field is used to identify the build config when using the `--build` flag in `sampctl package build`. If no `--build` is specified and a package defines multiple build configs, the first one is chosen.
+
+If `args` is set, the default is completely ignored so if you just want to add arguments to the defaults, you must manually specify the defaults too.
+
+`includes` is a list of *directories* not a list of *files*. Each item in this list translates directly to a `-i` flag being passed to the compiler. This is useful if you want to specify a custom dependency that is not available on GitHub but still include it via `#include <file>` instead of `#include "file"`.
+
+`constants` allows you to pass compile-time constants. These are the same as adding `#define SOMETHING` to the top of your script. For example, you could have two builds, one that defines `MAX_PLAYERS` as 1000 and one that defines it as 10 just for development purposes which would speed up build times.
