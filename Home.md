@@ -19,8 +19,8 @@ Learn the basics through quick tutorials.
 
 Additional information for using the tool.
 
-- [`samp.json`/`samp.yaml` Reference](Runtime-Configuration-Reference)
 - [`pawn.json`/`pawn.yaml` Reference](Package-Definition-Reference)
+- [`samp.json`/`samp.yaml` Reference](Runtime-Configuration-Reference)
 - [Containers](Containers)
 - [Continuous Integration](Continuous-Integration)
 - [Frequently Asked Questions](FAQ)
