@@ -36,10 +36,12 @@ In this case, you would usually have your Package Definition in the root of your
 
 In this case, you don't compile the library directly so don't set the `.inc` as the `entry`. Instead, you would create a `tests.pwn` or similar and then include your library into that file for unit testing or in-game testing.
 
+```json
 {
     "entry": "test.pwn",
     "output": "test.amx"
 }
+```
 
 For more information on writing packages, see the [Packages](Packages) page.
 
