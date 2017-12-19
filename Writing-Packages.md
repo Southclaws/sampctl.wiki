@@ -139,3 +139,7 @@ git tag 1.0.0
 Or use the GitHub releases feature to create a release (which also creates a tag).
 
 Be sure to use [semantic versioning!](https://semver.org)
+
+### Updating Dependencies
+
+Remember, if you modify your script to either require a new library or you've removed an #include line then update your `pawn.json`/`pawn.yaml` file too - otherwise users of your library will either be downloading unnecessary packages or getting build errors where they are missing include files.
