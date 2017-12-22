@@ -1,3 +1,5 @@
+# Installing
+
 ## Debian/Ubuntu/etc
 
 To install `sampctl` on Debian/Ubuntu style system via the .deb file, run this:
@@ -25,3 +27,7 @@ These scripts simply do the following:
 - Queries the GitHub API for the latest release URL
 - Runs `wget` on that URL and downloads the .deb file to `tmp.deb`
 - Runs `sudo dpkg -i tmp.deb` to install the package
+
+# Updating
+
+To update, simply follow the installation instructions again. The old binary will simply be overwritten.
