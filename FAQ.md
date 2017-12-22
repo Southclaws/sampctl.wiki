@@ -78,14 +78,8 @@ If the include file is not present in the repository, unfortunately there is not
 
 ### How do I update sampctl?
 
-#### Windows
+For update instructions, see the respective installation pages:
 
-Simply run `scoop update` followed by `scoop update sampctl`, more info: https://github.com/lukesampson/scoop/wiki/Quick-Start#updating-scoop
-
-#### OSX
-
-Simply run `brew update` followed by `brew upgrade sampctl`, more info: https://docs.brew.sh/FAQ.html
-
-#### Linux
-
-Simply run the [installation process](Linux) again.
+- [Linux](https://github.com/Southclaws/sampctl/wiki/Linux)
+- [Windows](https://github.com/Southclaws/sampctl/wiki/Windows)
+- [Mac](https://github.com/Southclaws/sampctl/wiki/Mac)
