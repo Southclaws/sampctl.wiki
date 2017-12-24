@@ -9,7 +9,7 @@ Pawn Packages are described with a JSON or YAML file with the following structur
     "dependencies": ["list of Dependencies (see below)"],
     "builds": ["list of Build Configurations (see below)"],
     "runtime": {"runtime configuration (see below)"},
-    "include_path": "if your .inc files aren't in the repo root, specify the path here",
+    "include_path": "subdirectory that contains includes (see below)",
     "resources": ["list of Resource objects (see below)"]
 }
 ```
