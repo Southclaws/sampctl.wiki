@@ -9,6 +9,7 @@ Pawn Packages are described with a JSON or YAML file with the following structur
     "dependencies": ["list of Dependencies (see below)"],
     "builds": ["list of Build Configurations (see below)"],
     "runtime": {"runtime configuration (see below)"},
+    "include_path": "if your .inc files aren't in the repo root, specify the path here",
     "resources": ["list of Resource objects (see below)"]
 }
 ```
@@ -131,6 +132,20 @@ For example, if you wrote a library that had the Streamer plugin as a dependency
 ```
 
 Notice how the same dependency string can be used for the `dependencies` field (for the include file) and the `plugins` field for executing the code. And as long as plugin maintainers keep their GitHub tags and releases up to date, you can use the same version tag too.
+
+---
+
+## Include Path
+
+It's common with plugins to place the Pawn .inc file into a subdirectory. If this is the case with your library, you must specify the additional path here.
+
+For example, [urShadow/Pawn.RakNet](https://github.com/urShadow/Pawn.RakNet) has the include file in [`src/`](https://github.com/urShadow/Pawn.RakNet/blob/Pawn.RakNet/src/Pawn.RakNet.inc) so the package definition *must* contain this:
+
+```json
+{
+    "include_path": "src"
+}
+```
 
 ---
 
