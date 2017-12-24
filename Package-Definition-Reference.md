@@ -135,7 +135,7 @@ Notice how the same dependency string can be used for the `dependencies` field (
 
 ---
 
-## Include Path
+## `include_path`
 
 It's common with plugins to place the Pawn .inc file into a subdirectory. If this is the case with your library, you must specify the additional path here.
 
@@ -149,7 +149,7 @@ For example, [urShadow/Pawn.RakNet](https://github.com/urShadow/Pawn.RakNet) has
 
 ---
 
-## Resources
+## `resources`
 
 Resources is a special field for plugin maintainers only. This allows a plugin developer to declare that their library also contains some additional files necessary for running the built `.amx` that uses their `.inc` file.
 
