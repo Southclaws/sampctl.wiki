@@ -1,43 +1,32 @@
-Writing a Pawn Package is a simple job, there is a template for a package with all the files you need in [this repo](https://github.com/Southclaws/pawn-package-template).
+Writing a Pawn Package is a simple job, there is a command to help you kick-start a new package or turn an existing project into a package:
 
-This starting-point will be integrated into the sampctl tool in future via `sampctl package init`.
-
----
-
-Whether you're writing a new library form scratch or turning an existing project into a package, it's a pretty simple and quick job. This document contains all the information you need to create and maintain a Pawn Package.
-
-## First Steps
-
-The first step is to create a `pawn.json` or `pawn.yaml` file - it doesn't matter which format you choose, just pick your preferred format. If you've never used either, JSON is probably easier to read.
-
-Your library *probably* uses the default SA:MP includes in some way, so I've included them below.
-
-If you chose `pawn.json` then write this as the contents:
-
-```json
-{
-    "entry": "test.pwn",
-    "output": "test.amx",
-    "dependencies": [
-        "Southclaws/samp-stdlib"
-    ]
-}
+```powershell
+sampctl package init
 ```
 
-And if you chose `pawn.yaml`, then use this:
+This will ask you a few questions and generate a [Package Definition File](Package-Definition-Reference) - this is either JSON or YAML depending on which you choose during the `init` process.
 
-```yaml
-entry: test.pwn
-output: test.amx
-dependencies:
-- Southclaws/samp-stdlib
+During this tutorial, it's a good idea to check your `pawn.json`/`pawn.yaml` file after each command so you can learn how each command affects the Package Definition File.
+
+## Installing Dependencies
+
+Your library *probably* uses the default SA:MP includes in some way, so to include them in your project, simply use:
+
+```powershell
+sampctl package install Southclaws/samp-stdlib
 ```
 
-## Find your Dependencies
+This will add `Southclaws/samp-stdlib` to your `dependencies` field and also download all the necessary files to the `dependencies/` directory.
 
-You should know what your project depends on, if it's been a while then just refresh your memory by looking for all the `#include <...>` lines in your .inc script(s).
+In this case, the necessary files are all the standard SA:MP includes you're used to such as `a_samp.inc` etc.
 
-Then find the GitHub pages for all of those libraries and add their URLs to your `dependencies` field. So if your script looks like this:
+## Find More Dependencies
+
+If you're working on an existing project, you should know what your project depends on. If it's been a while then just refresh your memory by looking for all the `#include <...>` lines in your .inc script(s).
+
+Then find the GitHub pages for all of those libraries and add their URLs to your `dependencies` field.
+
+So if your script looks like this:
 
 ```pawn
 #include <YSI\y_hooks>
@@ -45,30 +34,12 @@ Then find the GitHub pages for all of those libraries and add their URLs to your
 #include <md-sort>
 ```
 
-Then your dependencies should look like this:
+Then you'd run these installation commands:
 
-```json
-{
-    "entry": "test.pwn",
-    "output": "test.amx",
-    "dependencies": [
-        "Southclaws/samp-stdlib",
-        "Misiur/YSI-Includes",
-        "oscar-broman/md-sort"
-    ]
-}
-```
-
-Or, in YAML:
-
-```yaml
----
-entry: test.pwn
-output: test.amx
-dependencies:
-- Southclaws/samp-stdlib
-- Misiur/YSI-Includes
-- oscar-broman/md-sort
+```powershell
+sampctl package install Southclaws/samp-stdlib
+sampctl package install Misiur/YSI-Includes
+sampctl package install oscar-broman/md-sort
 ```
 
 ### Wait! I depend on a project that's *not on GitHub!* What Do I Do?
@@ -82,9 +53,9 @@ Either:
 
 If the maintainer is inactive or has left the SA:MP community, it's likely they don't mind their work being forked onto GitHub - but it's always polite to check first!
 
-## Set up `test.pwn`
+## `entry` and `output`
 
-In the beginning of this, we set the `entry` and `output` field to use a file named `test.pwn`/`test.amx`. This is your *execution entry point* because we don't want to attempt to compile the library directly because, well, it's a library and doesn't/shouldn't contain a `main()` function.
+During the `sampctl package init` process you will have been asked about `entry` and `output`. This is your *execution entry point* because we don't want to attempt to compile the library directly because, well, it's a library and doesn't/shouldn't contain a `main()` function.
 
 A `test.pwn` (or whatever you choose to name it) is simply there to simulate a user including and using your library. This is a must for testing libraries before release and sampctl makes that process extremely simple!
 
