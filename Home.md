@@ -12,8 +12,8 @@ Installation is a quick and easy process on all platforms.
 
 Learn the basics through quick tutorials.
 
-- [Quick Start for Packages](Packages-Quick-Start)
-- [Quick Start for Servers](Servers-Quick-Start)
+- [Quick Start for Packages](Packages)
+- [Quick Start for Servers](Runtimes)
 
 ## Reference
 
