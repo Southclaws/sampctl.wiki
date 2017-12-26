@@ -1,4 +1,4 @@
-Writing a Pawn Package is a simple job, there is a command to help you kick-start a new package or turn an existing project into a package:
+Writing a [Pawn Package](Packages) is a simple job, there is a command to help you kick-start a new package or turn an existing project into a package:
 
 ```powershell
 sampctl package init
@@ -7,6 +7,8 @@ sampctl package init
 This will ask you a few questions and generate a [Package Definition File](Package-Definition-Reference) - this is either JSON or YAML depending on which you choose during the `init` process.
 
 During this tutorial, it's a good idea to check your `pawn.json`/`pawn.yaml` file after each command so you can learn how each command affects the Package Definition File.
+
+To learn more about Pawn Packages in general, visit the [Packages page](Packages).
 
 ## Installing Dependencies
 
