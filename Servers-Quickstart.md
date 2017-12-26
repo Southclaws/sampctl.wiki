@@ -82,3 +82,5 @@ Don't worry about adding `.so` for Linux and leaving it out for Windows, sampctl
 ## Conclusion
 
 You now know the basics of sampctl server management. There are plenty more features so explore this wiki or type `--help` after any `sampctl` command.
+
+You can learn more about the [Runtime Configuration here](Runtime-Configuration-Reference).
