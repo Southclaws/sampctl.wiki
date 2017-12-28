@@ -7,6 +7,7 @@ Pawn Packages are described with a JSON or YAML file with the following structur
     "entry": "entry point script for build (see below)",
     "output": "output amx for build (see below)",
     "dependencies": ["list of Dependencies (see below)"],
+    "dev_dependencies": ["list of development dependencies (see below)"],
     "builds": ["list of Build Configurations (see below)"],
     "runtime": {"runtime configuration (see below)"},
     "include_path": "subdirectory that contains includes (see below)",
@@ -72,6 +73,39 @@ This package depends on `samp-stdlib` maintained by `Southclaws` and the `md-sor
 `samp-stdlib` is a special library that almost all Packages will need to depend on. It's the "SA:MP Standard Library" and simply contains all the `.inc` files that ship with the server - this includes files like `a_samp.inc` etc. The repository is maintained by @Southclaws and will be updated for each SA:MP server release.
 
 For more information on dependencies, please read the [Dependencies](Dependencies) page.
+
+## `dev_dependencies`
+
+This field is the same format as `dependencies`. This field is used for declaring dependencies for a package that are only used during development of the package itself.
+
+Any dependencies here are not necessary to include the package in another package.
+
+For example, this package depends on `samp-stdlib` and also depends on YSI but as a dev dependency:
+
+```json
+{
+	"dependencies": [
+		"Southclaws/samp-stdlib",
+	],
+	"dev_dependencies": [
+		"Misiur/YSI-Includes"
+	]
+}
+```
+
+So if you run `sampctl package ensure` inside this package directly, you would pull `samp-stdlib` *and* `YSI-Includes`.
+
+However, if you uploaded the above package to github and named it `my-package` then create *another* package:
+
+```json
+{
+	"dependencies": [
+		"Southclaws/my-package",
+	]
+}
+```
+
+Then if you run `sampctl package ensure` inside this package directly, you would pull `samp-stdlib` but *not* `YSI-Includes` because YSI is only a development dependency of `my-package` and because of that, it's not required to *use* the package, only to *run/test* it.
 
 ## `builds`
 
