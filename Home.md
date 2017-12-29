@@ -26,4 +26,10 @@ Additional information for using the tool.
 - [Containers](Containers)
 - [Continuous Integration](Continuous-Integration)
 - [Frequently Asked Questions](FAQ)
+
+## Internals and Details
+
+In-depth pages about how sampctl works internally, you don't really need to know any of this but it's there for the curious people.
+
 - [How Builds Work](How-Builds-Work)
+- [The Cache](Cache)
