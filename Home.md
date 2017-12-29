@@ -26,3 +26,4 @@ Additional information for using the tool.
 - [Containers](Containers)
 - [Continuous Integration](Continuous-Integration)
 - [Frequently Asked Questions](FAQ)
+- [How Builds Work](How-Builds-Work)
