@@ -76,7 +76,7 @@ For example, given the following package dependencies:
 	"dependencies": [
 		"Southclaws/samp-stdlib",
 		"Southclaws/samp-logger"
-	}
+	]
 }
 ```
 
