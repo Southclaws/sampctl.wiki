@@ -2,7 +2,13 @@
 
 Installing `sampctl` on Windows is a simple task. I use the beautifully simple scoop.sh app manager (it's like `apt-get` for Windows).
 
-Installing scoop is a one-liner, just paste this into a PowerShell:
+Installing scoop is very easy, first make sure you have allowed PowerShell to execute local scripts:
+
+```powershell
+set-executionpolicy remotesigned -scope currentuser
+```
+
+Then simply install Scoop:
 
 ```powershell
 iex (new-object net.webclient).downloadstring('https://get.scoop.sh')
