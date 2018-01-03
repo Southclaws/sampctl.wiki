@@ -1,4 +1,4 @@
-Here, you'll find all relevant documentation from installation to basic and advanced usage.
+Here, you'll find all relevant documentation for the sampctl tool and the Pawn Package Specification.
 
 ## Installation
 
@@ -22,6 +22,7 @@ Additional information for using the tool.
 - [`pawn.json`/`pawn.yaml` Reference](Package-Definition-Reference)
 - [`samp.json`/`samp.yaml` Reference](Runtime-Configuration-Reference)
 - [Packages](Packages)
+- [How To Write Modern Pawn Code](Modern-Pawn)
 - [Dependencies](Dependencies)
 - [Containers](Containers)
 - [Continuous Integration](Continuous-Integration)
