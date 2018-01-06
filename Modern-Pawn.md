@@ -4,22 +4,23 @@ Pawn the language evolved in the SA:MP community, and the introduction of [Packa
 
 Because of how Pawn Packages have changed the way I personally write and think about Pawn code, I'm referring to the style defined here as "Modern Pawn".
 
-## Overview
+For examples of Pawn packages following good practice, [please see this list](Examples).
 
-When writing a library, always assume the user has no other packages installed. This forces you to `#include` everything you need into your library. And yes, even `a_samp`. This means that people reading your code can quickly see what includes you're using. If you include something and it's not in your Package definition file, or vice versa, you know something is wrong with your dependencies.
+## Batteries `#include`d!
 
-## Examples
+When writing a library, always assume the user has no other packages installed. This forces you to `#include` everything you need into your library. And yes, even `a_samp`.
 
-Examples are the best teacher, check out these repositories for good habits:
+This means that:
 
-- https://github.com/RIDE-2DAY/TrafficLights - defines a pawn.json and calls each function once in `test.pwn`
-- https://github.com/Southclaws/samp-ini - fully unit tested, every exported function is checked
+1. People reading your code can quickly see what includes you're using. If you include something and it's not in your Package definition file, or vice versa, you know something is wrong with your dependencies.
+
+2. Your library compiles on its own. This is important for the next section, your library should be able to compile alone purely for testing purposes. This means it should have all the necessary #include lines inside it.
 
 ## Entry Scripts
 
-This is why having an `entry` defined is so important, even if it contains no runnable code it serves as proof that your code at least compiles.
+This is why having an `entry` defined is so important, even if it contains no runnable code it serves as proof that your code at least compiles. You should be writing tests into your package entry script though, for more information on that, read the [Testing Pawn Code page](Testing-Pawn-Code).
 
-A bare-bones entry script can look like this:
+Use `sampctl package init` to automatically generate an entry point or define one yourself, check out the [Package documentation](Package-Definition-Reference) for details. A bare-bones entry script can look like this:
 
 ```pawn
 #include "my-library.inc"
@@ -27,7 +28,9 @@ A bare-bones entry script can look like this:
 main() {}
 ```
 
-However, be aware of the effects not using functions - if a function is never called, it's never compiled. This means functions can contain errors and you might not catch them. This is why it's good to write some form of test - even if it's not a unit test, simply calling each of your library's functions once is good enough. [(Example)](https://github.com/RIDE-2DAY/TrafficLights/blob/master/test.pwn)
+However, be aware of the effects not using functions - if a function is never called, it's never compiled. This means functions can contain errors and you might not catch them. So if you just want to ensure that, simply call each function at least once. [(Example)](https://github.com/RIDE-2DAY/TrafficLights/blob/master/test.pwn)
+
+If you use y_testing, it now has support for a [dummy function](https://github.com/Misiur/YSI-Includes/issues/265) for this purpose. It's good to get started and catch errors early on but you really should be writing proper tests. Either unit tests or in-game demo tests.
 
 ## Readme
 
@@ -39,16 +42,6 @@ In short, your readme should contain:
 - installation instructions - usually as simple as `sampctl package install <username>/<project>`
 - documentation for functions, or if the code has comments, direct users there
 - what `sampctl package run` does - run unit tests or prompt user to connect as a player
-
-## Tests
-
-So if you're writing a library, in any languages, you should write tests of some sort. Unit tests are good for some libraries but often you need to test things that require player interactions.
-
-sampctl allows a user to run some code you write *instantly*, no server setup and no copying of files - all they need to do is execute `sampctl package run --forceBuild --forceEnsure` in a directory containing your package. This is probably one of the most powerful tools sampctl provides.
-
-This means your tests can also be a demo of your library. Written a tree-chopping library? Great! Make your test code spawn the player in a forest with some trees and a chainsaw and let the player cut down a tree. This can be your own test code while developing the library *and* it can serve as a demonstration for users.
-
-Use `sampctl package init` to automatically generate an entry point or define one yourself, check out the [Package documentation](Package-Definition-Reference) for details.
 
 ## Public Repositories
 
