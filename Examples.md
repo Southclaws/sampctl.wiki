@@ -12,6 +12,9 @@ Since I (@Southclaws) developed sampctl, I have naturally attempted to spearhead
 
 ### [RIDE-2DAY/vSync](/RIDE-2DAY/vSync)
 
+### [BigETI/pawn-map](/BigETI/pawn-map)
+- A good example of a Package that depends on a plugin. When you run the tests with `sampctl package run`, the plugin will automatically be downloaded for the tests to run properly.
+
 ### [samp-anti-cheat Packages](/samp-anti-cheat)
 - A collection of anti-cheat patches from some members of the community.
 
@@ -24,5 +27,3 @@ Since I (@Southclaws) developed sampctl, I have naturally attempted to spearhead
 ### [kristoisberg/PlayerTextDrawStreamer](/kristoisberg/PlayerTextDrawStreamer)
 
 ### [Misiur/YSI-Includes](/Misiur/YSI-Includes)
-
-### [BigETI/pawn-map](/BigETI/pawn-map)
