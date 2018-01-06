@@ -4,18 +4,18 @@ Pawn the language evolved in the SA:MP community, and the introduction of [Packa
 
 Because of how Pawn Packages have changed the way I personally write and think about Pawn code, I'm referring to the style defined here as "Modern Pawn".
 
-## Libraries
+## Overview
 
 When writing a library, always assume the user has no other packages installed. This forces you to `#include` everything you need into your library. And yes, even `a_samp`. This means that people reading your code can quickly see what includes you're using. If you include something and it's not in your Package definition file, or vice versa, you know something is wrong with your dependencies.
 
-### Examples
+## Examples
 
 Examples are the best teacher, check out these repositories for good habits:
 
 - https://github.com/RIDE-2DAY/TrafficLights - defines a pawn.json and calls each function once in `test.pwn`
 - https://github.com/Southclaws/samp-ini - fully unit tested, every exported function is checked
 
-### Entry Scripts
+## Entry Scripts
 
 This is why having an `entry` defined is so important, even if it contains no runnable code it serves as proof that your code at least compiles.
 
@@ -49,3 +49,13 @@ sampctl allows a user to run some code you write *instantly*, no server setup an
 This means your tests can also be a demo of your library. Written a tree-chopping library? Great! Make your test code spawn the player in a forest with some trees and a chainsaw and let the player cut down a tree. This can be your own test code while developing the library *and* it can serve as a demonstration for users.
 
 Use `sampctl package init` to automatically generate an entry point or define one yourself, check out the [Package documentation](Package-Definition-Reference) for details.
+
+## Public Repositories
+
+It doesn't matter what you name your repositories, but if like me you have non-SA:MP related projects it's good to prefix your Pawn packages with `pawn-` or `samp-` and keep everything lowercase, hyphenated: `samp-ini`, `samp-logger`, `samp-object-loader` etc.
+
+## Versioning
+
+sampctl encourages the use of [semantic versioning](http://semver.org) as it allows logical greater-than/less-than checks against version constraints in dependencies lists.
+
+git tags are how you version code. You can make use of the GitHub releases feature to create tags easily through the web interface.
