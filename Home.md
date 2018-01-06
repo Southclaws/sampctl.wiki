@@ -23,6 +23,7 @@ Additional information for using the tool.
 - [`samp.json`/`samp.yaml` Reference](Runtime-Configuration-Reference)
 - [Packages](Packages)
 - [How To Write Modern Pawn Code](Modern-Pawn)
+- [Testing Pawn Code](Testing-Pawn-Code)
 - [Dependencies](Dependencies)
 - [Containers](Containers)
 - [Continuous Integration](Continuous-Integration)
