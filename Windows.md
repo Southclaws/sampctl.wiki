@@ -28,7 +28,7 @@ You can then run `sampctl` from PowerShell, CMD, git-bash, etc. but you will nee
 
 # Installing with Windows Subsystem for Linux
 
-If you use Windows Subsystem for Linux (WSL) you can simply follow the [Linux](Linux) installation instructions. This has not been tested by me but I'm told that it works flawlessly.
+If you use Windows Subsystem for Linux (WSL) you can simply follow the [Linux (Debian/Ubuntu)](Linux) installation instructions. This has not been tested by me but I'm told that it works flawlessly.
 
 # Installing Manually
 
