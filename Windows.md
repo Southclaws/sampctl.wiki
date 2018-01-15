@@ -26,6 +26,10 @@ scoop bucket add southclaws https://github.com/Southclaws/scoops.git; scoop inst
 
 You can then run `sampctl` from PowerShell, CMD, git-bash, etc. but you will need to restart any open terminals if you installed scoop for the first time so it is loaded into the `PATH` environment variable properly.
 
+# Installing with Windows Subsystem for Linux
+
+If you use Windows Subsystem for Linux (WSL) you can simply follow the [Linux](Linux) installation instructions. This has not been tested by me but I'm told that it works flawlessly.
+
 # Installing Manually
 
 If for some reason you can't use Scoop, you can install sampctl by hand.
