@@ -8,30 +8,18 @@ This is a collection of common pitfalls encountered while using sampctl. Hopeful
 
 So sampctl downloads and installs its own Pawn compiler (Zeex version) into `~/.samp/pawn/<version>` it does not have its own includes because the **compiler** and the **SA:MP includes** are _separate_ things that do not depend on each other. Compilers are released on a completely separate cycle to SA:MP versions (and, in-turn, SA:MP includes).
 
-To resolve this, I created a _Pawn package_ for the SA:MP includes which is treated like any other package. It's named samp-stdlib (SA:MP standard library) and can be found [here](https://github.com/Southclaws/samp-stdlib).
+To resolve this, I created a _Pawn package_ for the SA:MP includes which is treated like any other package. It's named samp-stdlib (SA:MP standard library) and can be found [here](https://github.com/sampctl/samp-stdlib).
 
-In order to to make your build work, you must add it as a dependency to your `pawn.json` file:
+In order to to make your build work, simply run:
 
-```json
-{
-    "entry": "gamemodes/my_gamemode.pwn",
-    "output": "gamemodes/my_gamemode.amx",
-    "dependencies": [
-        "Southclaws/samp-stdlib"
-    ]
-}
+```bash
+sampctl package install sampctl/samp-stdlib
 ```
 
 It also has version tags so for example, 0.3.8 comes out and you might still use 0.3.7, you must specify the **SA:MP server version** as the version tag:
 
 ```json
-{
-    "entry": "gamemodes/my_gamemode.pwn",
-    "output": "gamemodes/my_gamemode.amx",
-    "dependencies": [
-        "Southclaws/samp-stdlib:0.3.7-R2-2-1"
-    ]
-}
+sampctl package install sampctl/samp-stdlib:0.3.7-R2-2-1"
 ```
 
 ---
