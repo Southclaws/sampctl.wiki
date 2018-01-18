@@ -32,6 +32,12 @@ However, be aware of the effects not using functions - if a function is never ca
 
 If you use y_testing, it now has support for a [dummy function](https://github.com/Misiur/YSI-Includes/issues/265) for this purpose. It's good to get started and catch errors early on but you really should be writing proper tests. Either unit tests or in-game demo tests.
 
+### Runtime Modes
+
+Runtime modes allow packages to specify how they should be run. You can either run a package as a server, so it runs forever (until you close it) or you can run only the `main()` or y_testing functions so you can quickly test code.
+
+See the [Runtime Modes page](Runtime-Modes) for more info.
+
 ## Readme
 
 Your readme is your library's primary source of documentation. If you want a template, [check this](https://github.com/Southclaws/pawn-package-template/blob/master/README.md) or use `sampctl package init` to bootstrap a new package and generate a readme file.
