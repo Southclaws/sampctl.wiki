@@ -10,6 +10,8 @@ You can also use this flag on `sampctl package run` which will do the above as w
 
 This means you just need to hit CTRL+S in your favourite editor and sampctl will automatically recompile your code and run unit tests or restart the server. This significantly speeds up development productivity.
 
+See a demo from a screencast I did for some people on SA:MP discord: https://www.twitch.tv/videos/219788449
+
 ## Runtime Modes
 
 There are two [runtime modes](Runtime-Modes) useful for testing: `main` and `y_testing`.
