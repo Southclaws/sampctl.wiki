@@ -25,6 +25,7 @@ Additional information for using the tool.
 - [Packages](Packages)
 - [How To Write Modern Pawn Code](Modern-Pawn)
 - [Testing Pawn Code](Testing-Pawn-Code)
+- [Runtime Modes](Runtime-Modes)
 - [Dependencies](Dependencies)
 - [Containers](Containers)
 - [Continuous Integration](Continuous-Integration)
