@@ -29,6 +29,8 @@ Server is the default mode, this does nothing special, it simply runs the server
 
 In the above example, the mode `main` has been used which means when you run `sampctl package run`, the process will exit as soon as the `main()` function has finished. If you run this from a console, it means you return to the prompt straight after instead of needing to press CTRL+C to close the server.
 
+This is most useful for quick tests and code-only proof-of-concepts.
+
 This behaviour will be familiar to anyone who uses languages such as C or Go - in those languages, the program exits as soon as it has reached the end of `main()`.
 
 ## `y_testing`
