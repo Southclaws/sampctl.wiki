@@ -1,3 +1,21 @@
+# Test Tools
+
+sampctl provides some useful tools for quickly testing code while you work.
+
+## `--watch`
+
+The watch flag on `sampctl package build` keeps sampctl running and watching .pwn/.inc files for changes. When it detects a change, it will re-compile the package.
+
+You can also use this flag on `sampctl package run` which will do the above as well as restarting the server if the build is successful.
+
+This means you just need to hit CTRL+S in your favourite editor and sampctl will automatically recompile your code and run unit tests or restart the server. This significantly speeds up development productivity.
+
+## Runtime Modes
+
+There are two [runtime modes](Runtime-Modes) useful for testing: `main` and `y_testing`.
+
+If your code uses y_testing unit testing code, this allows you to quickly see how many tests have passed and failed in a console window. Pair this with `--watch` and you have a purely automatic unit-test runner.
+
 # Unit Tests
 
 This is standard in software development. Unit testing is, at the most basic level, testing individual functions and ensuring their output is what you expect.
