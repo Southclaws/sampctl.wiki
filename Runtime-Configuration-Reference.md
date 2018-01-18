@@ -26,10 +26,21 @@ But in JSON-land, this looks like:
 
 Currently, there's no way to set the number of times each gamemode will repeat. If there is demand for this feature, I will implement it.
 
+## Additional Settings
+
+There are additional fields that do not go into the `server.cfg` file, these are for controlling sampctl itself.
+
+- `version` The SA:MP server version to use
+- `endpoint` Endpoint URL to download server binaries from - defaults to `http://files.sa-mp.com`
+- `mode` The [Runtime Mode](Runtime-Modes) of the server - only really applies to packages
+
 ## All Possible Settings
 
 | key                 | value type       |
 |---------------------|------------------|
+| `version`           | string           |
+| `endpoint`          | string           |
+| `mode`              | string           |
 | `gamemodes`         | array of strings |
 | `rcon_password`     | string           |
 | `announce`          | bool             |
