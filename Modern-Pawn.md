@@ -51,7 +51,15 @@ In short, your readme should contain:
 
 ## Public Repositories
 
+### Naming
+
 It doesn't matter what you name your repositories, but if like me you have non-SA:MP related projects it's good to prefix your Pawn packages with `pawn-` or `samp-` and keep everything lowercase, hyphenated: `samp-ini`, `samp-logger`, `samp-object-loader` etc.
+
+Regardless of the name, you should make the name match the `#include <>` path. So, if your project is called `samp-coconut` the include should be `#include <coconut>` (without the `samp-` prefix).
+
+This means the user can easily make the connection between `sampctl package install User/LIBRARY` and `#include <LIBRARY>`.
+
+Be sure to tag your repositories with `pawn-package` to indicate it's a valid Pawn Package.
 
 ## Versioning
 
