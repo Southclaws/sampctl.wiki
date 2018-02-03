@@ -25,6 +25,8 @@ To use, add a `mode` field to the `runtime` field in your Package Definition Fil
 
 Server is the default mode, this does nothing special, it simply runs the server and waits for the server to exit by itself. This is what you want if your package provides in-game features (such as an editor tool or a demonstration of your library).
 
+Please note that during this mode, if the server crashes it will be automatically restarted.
+
 ## `main`
 
 In the above example, the mode `main` has been used which means when you run `sampctl package run`, the process will exit as soon as the `main()` function has finished. If you run this from a console, it means you return to the prompt straight after instead of needing to press CTRL+C to close the server.
