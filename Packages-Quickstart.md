@@ -10,25 +10,37 @@ During this tutorial, it's a good idea to check your `pawn.json`/`pawn.yaml` fil
 
 To learn more about Pawn Packages in general, visit the [Packages page](Packages).
 
-## Installing Dependencies
+## SA:MP Standard Library
 
-Your library *probably* uses the default SA:MP includes in some way, so to include them in your project, simply use:
+During the `init` process, you will be asked the following question:
 
-```powershell
-sampctl package install Southclaws/samp-stdlib
+```text
+Add standard library dependency?
 ```
 
-This will add `Southclaws/samp-stdlib` to your `dependencies` field and also download all the necessary files to the `dependencies/` directory.
+The "standard library" is `a_samp.inc` and friends, that is packaged with the Windows SA:MP server download.
 
-In this case, the necessary files are all the standard SA:MP includes you're used to such as `a_samp.inc` etc.
+When you hit `Yes`, this will add [`sampctl/samp-stdlib`](https://github.com/sampctl/samp-stdlib) to your `dependencies` field and also download all the include files to the `dependencies/` directory. Because the samp-stdlib package *depends* on the pawn-stdlib package, this will also be downloaded and included into your builds.
+
+Note: the `init` command asks you if you want to add this dependency automatically.
+
+## Automatic Dependency Search
+
+Also during the `init` process, you will be asked:
+
+```text
+Scan for dependencies?
+```
+
+Which will search your Pawn source files in the current folder for `#include <...>` lines. A list of popular includes have been added to sampctl which will automatically add them as dependencies when you answer `Yes` to this question.
 
 ## Find More Dependencies
 
-If you're working on an existing project, you should know what your project depends on. If it's been a while then just refresh your memory by looking for all the `#include <...>` lines in your .inc script(s).
+If the scanner has missed a few includes then simply check through your source for all the `#include <...>` lines in your .inc script(s) and find the GitHub pages for all of those libraries and add their `user/repo` paths to your `dependencies` field.
 
-Then find the GitHub pages for all of those libraries and add their URLs to your `dependencies` field.
+***You can search for packages on [packages.sampctl.com](http://packages.sampctl.com/).***
 
-So if your script looks like this:
+So if your script contains these:
 
 ```pawn
 #include <YSI\y_hooks>
@@ -55,6 +67,8 @@ Either:
 
 If the maintainer is inactive or has left the SA:MP community, it's likely they don't mind their work being forked onto GitHub - but it's always polite to check first!
 
+Note: There seems to be a GitHub page named [SAMP-git](https://github.com/SAMP-git) that is hosting non-GitHub Pawn packages - you can ask the owner to add a repository here.
+
 ## `entry` and `output`
 
 During the `sampctl package init` process you will have been asked about `entry` and `output`. This is your *execution entry point* because we don't want to attempt to compile the library directly because, well, it's a library and doesn't/shouldn't contain a `main()` function.
@@ -64,8 +78,10 @@ A `test.pwn` (or whatever you choose to name it) is simply there to simulate a u
 You either want to:
 
 - Create **unit tests** inside this script to make sure all your functions do what they should do. y_testing is a good library for this.
-- Create basic tests (also known as "smoke tests") - this is where you simply set up a bunch of calls to your library functions, some `print`s and stuff, just to make sure everything is doing what it should. It's nice and quick to do these and if your library is not complex, this should be enough.
-- Create in-game tests - if your library provides in-game functionality that players interact with, treat your `test.pwn` file as a fully fledged gamemode and fill it with classes, commands, vehicles, whatever you need to demonstrate or test your library.
+- Create **basic tests** (also known as "smoke tests") - this is where you simply set up a bunch of calls to your library functions, some `print`s and stuff, just to make sure everything is doing what it should. It's nice and quick to do these and if your library is not complex, this should be enough.
+- Create **demo tests** - if your library provides in-game functionality that players interact with, treat your `test.pwn` file as a fully fledged gamemode and fill it with classes, commands, vehicles, whatever you need to demonstrate or test your library.
+
+For more information, please refer to the [Testing Pawn Code](Testing-Pawn-Code) page.
 
 ### How do I Run Tests?
 
