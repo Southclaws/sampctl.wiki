@@ -61,8 +61,20 @@ This means the user can easily make the connection between `sampctl package inst
 
 Be sure to tag your repositories with `pawn-package` to indicate it's a valid Pawn Package.
 
-## Versioning
+### Versioning
 
 sampctl encourages the use of [semantic versioning](http://semver.org) as it allows logical greater-than/less-than checks against version constraints in dependencies lists.
 
 git tags are how you version code. You can make use of the GitHub releases feature to create tags easily through the web interface.
+
+## Private Repositories
+
+Since the sampctl 1.6 branch, private repositories are supported via SSH. HTTP Basic Auth is currently not supported, if you desire this feature then please open an issue or seek an existing issue.
+
+To add a private repository as a dependency, simply add the SSH URL as a dependency:
+
+```powershell
+sampctl package install git@gitlab.com:Southclaws/pawn-private.git
+```
+
+This format also fully supports versioning suffixes such as `:`, `@` and `#`.
