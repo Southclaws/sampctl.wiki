@@ -4,7 +4,7 @@ Here, you'll find all relevant documentation for the sampctl tool and the Pawn P
 
 Installation is a quick and easy process on all platforms.
 
-- [Linux (Debian/Ubuntu)](Linux)
+- [Linux (Debian/Ubuntu, CentOS/RHEL)](Linux)
 - [Windows](Windows)
 - [Mac](Mac)
 
