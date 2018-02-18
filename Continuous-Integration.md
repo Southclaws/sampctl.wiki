@@ -16,6 +16,11 @@ install:
 script:
 - sampctl package ensure
 - sampctl package build
+- sampctl package run
 ```
 
 The `install` section simply installs `sampctl`, activates 32 bit architecture for `dpkg` and installs `g++-multilib` to enable executing 32 bit binaries (for the compiler).
+
+Make sure your package is set up for y_testing so sampctl can properly interpret the output - if the tests fail, sampctl returns a non-zero exit code which tells TravisCI to mark the test as "failed".
+
+For more information, see the documentation on [testing](Testing-Pawn-Code) and [runtime modes](Runtime-Modes).
