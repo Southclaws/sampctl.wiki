@@ -27,12 +27,6 @@ A runtime can be "ensured" which means sampctl will make sure everything is set 
 sampctl server ensure
 ```
 
-or
-
-```powershell
-sampctl server run --forceEnsure
-```
-
 to trigger the "ensure" process.
 
 ### Ensuring Plugins
