@@ -17,7 +17,7 @@ Using the compiler distributed with the SA:MP server package, it has a single pr
 
 As far as I know, the modified compiler by Zeex doesn't include any hard-coded include paths.
 
-You can read more about include paths and some of the more obscure quirks in the [YSI include guard documentation](https://github.com/Misiur/YSI-Includes/wiki/Include-Guards).
+You can read more about include paths and some of the more obscure quirks in the [YSI include guard documentation](https://github.com/pawn-lang/YSI-Includes/wiki/Include-Guards).
 
 ## Include Paths
 
@@ -74,7 +74,7 @@ For example, given the following package dependencies:
 ```json
 {
 	"dependencies": [
-		"Southclaws/samp-stdlib",
+		"sampctl/samp-stdlib",
 		"Southclaws/samp-logger"
 	]
 }

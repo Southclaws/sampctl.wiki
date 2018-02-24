@@ -51,8 +51,8 @@ So if your script contains these:
 Then you'd run these installation commands:
 
 ```powershell
-sampctl package install Southclaws/samp-stdlib
-sampctl package install Misiur/YSI-Includes
+sampctl package install sampctl/samp-stdlib
+sampctl package install pawn-lang/YSI-Includes
 sampctl package install oscar-broman/md-sort
 ```
 

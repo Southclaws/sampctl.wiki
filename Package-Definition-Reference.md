@@ -62,7 +62,7 @@ Here is an example of a `dependencies` field for a simple package: (the `entry` 
 ```json
 {
     "dependencies": [
-        "Southclaws/samp-stdlib",
+        "sampctl/samp-stdlib",
         "oscar-broman/md-sort",
     ]
 }
@@ -85,10 +85,10 @@ For example, this package depends on `samp-stdlib` and also depends on YSI but a
 ```json
 {
 	"dependencies": [
-		"Southclaws/samp-stdlib",
+		"sampctl/samp-stdlib",
 	],
 	"dev_dependencies": [
-		"Misiur/YSI-Includes"
+		"pawn-lang/YSI-Includes"
 	]
 }
 ```
@@ -119,7 +119,7 @@ The `builds` field is an array of Build Configurations which have the following 
 ```json
 {
     "name": "the name of the build configuration",
-    "version": "the compiler version to use - default is the latest release of Zeex/pawn",
+    "version": "the compiler version to use - default is the latest stable release of pawn-lang/compiler",
     "workingDir": "the working directory - default is the same directory as the Package Definition file",
     "args": ["list of arguments such as -l, -a, -d3, etc"],
     "input": "input .pwn file - overrides the `entry` field of the Package Definition",
@@ -154,7 +154,7 @@ For example, if you wrote a library that had the Streamer plugin as a dependency
     "entry": "test.pwn",
     "output": "test.amx",
     "dependencies": [
-        "Southclaws/samp-stdlib",
+        "sampctl/samp-stdlib",
         "samp-incognito/samp-streamer-plugin:2.8.2"
     ],
     "runtime": {

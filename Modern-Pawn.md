@@ -30,7 +30,7 @@ main() {}
 
 However, be aware of the effects not using functions - if a function is never called, it's never compiled. This means functions can contain errors and you might not catch them. So if you just want to ensure that, simply call each function at least once. [(Example)](https://github.com/RIDE-2DAY/TrafficLights/blob/master/test.pwn)
 
-If you use y_testing, it now has support for a [dummy function](https://github.com/Misiur/YSI-Includes/issues/265) for this purpose. It's good to get started and catch errors early on but you really should be writing proper tests. Either unit tests or in-game demo tests.
+If you use y_testing, it now has support for a [dummy function](https://github.com/pawn-lang/YSI-Includes/issues/265) for this purpose. It's good to get started and catch errors early on but you really should be writing proper tests. Either unit tests or in-game demo tests.
 
 ### Runtime Modes
 

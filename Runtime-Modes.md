@@ -13,7 +13,7 @@ To use, add a `mode` field to the `runtime` field in your Package Definition Fil
     "entry": "test.pwn",
     "output": "test.amx",
     "dependencies": [
-        "Southclaws/samp-stdlib",
+        "sampctl/samp-stdlib",
     ],
     "runtime": {
         "mode": "main"

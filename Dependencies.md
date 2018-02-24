@@ -56,7 +56,7 @@ If you need to be *really* specific about which version you need, you can specif
 
 A package can depend on another package that also depends on packages. When you run `sampctl pacakage ensure` it will automatically get *all* the packages required for all dependencies and *their* dependencies. It does this to simplify the process of getting dependencies and make your job as a library developer or gamemode developer easier.
 
-For example, if your gamemode doesn't use YSI at all but you're using a library that does, you don't need to explicitly add `Misiur/YSI-Includes` to *your* Package Definition file, as long as the library you're using (the one that needs YSI) has an up-to-date Package Definition that defines `Misiur/YSI-Includes` as a dependency.
+For example, if your gamemode doesn't use YSI at all but you're using a library that does, you don't need to explicitly add `pawn-lang/YSI-Includes` to *your* Package Definition file, as long as the library you're using (the one that needs YSI) has an up-to-date Package Definition that defines `pawn-lang/YSI-Includes` as a dependency.
 
 When you run `sampctl package ensure`, it downloads everything to a folder named `dependencies`, you can open up this folder to check out what has been downloaded. But don't modify anything in here. If you need to modify a library, submit a pull request to be reviewed by the maintainer.
 
