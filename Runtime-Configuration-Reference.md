@@ -23,7 +23,7 @@ But in JSON-land, this looks like:
 
 ```json
 {
-    "gamemodes": ["sumo", "golf", "tdm"]
+  "gamemodes": ["sumo", "golf", "tdm"]
 }
 ```
 
@@ -44,9 +44,9 @@ for controlling sampctl itself.
   for example:
   ```json
   {
-      "extra": {
-          "discord_token": "abc123"
-      }
+    "extra": {
+      "discord_token": "abc123"
+    }
   }
   ```
 

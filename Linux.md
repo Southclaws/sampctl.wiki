@@ -18,16 +18,21 @@ curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-rpm.sh 
 
 ## Other
 
-I can't create installations for every distribution. If you're using a more obscure distribution, no worries! All `sampctl` binaries are statically compiled so you can simply download the Linux binary for your architecture from [here](https://github.com/Southclaws/sampctl/releases) and drop it into your preferred `bin` location.
+I can't create installations for every distribution. If you're using a more
+obscure distribution, no worries! All `sampctl` binaries are statically compiled
+so you can simply download the Linux binary for your architecture from
+[here](https://github.com/Southclaws/sampctl/releases) and drop it into your
+preferred `bin` location.
 
 ## Details
 
 These scripts simply do the following:
 
-- Queries the GitHub API for the latest release URL
-- Runs `wget` on that URL and downloads the .deb file to `tmp.deb`
-- Runs `sudo dpkg -i tmp.deb` to install the package
+* Queries the GitHub API for the latest release URL
+* Runs `wget` on that URL and downloads the .deb file to `tmp.deb`
+* Runs `sudo dpkg -i tmp.deb` to install the package
 
 # Updating
 
-To update, simply follow the installation instructions again. The old binary will simply be overwritten.
+To update, simply follow the installation instructions again. The old binary
+will simply be overwritten.
