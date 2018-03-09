@@ -1,5 +1,3 @@
-# Installing on Windows
-
 Installing `sampctl` on Windows is a simple task and there are a couple of ways
 you can choose from depending on your preferences.
 
