@@ -9,10 +9,10 @@ aptitude then check out the Scoop method.
 
 ## Installing with Wizard (Easiest way)
 
-Crytrax/\_CX built an installer for sampctl, this is the easiest and fastest way
+Crytrax/\_CX and BigETI built an installer for sampctl, this is the easiest and fastest way
 to get sampctl on your Windows machine:
 
-* https://github.com/sampctl/installer/releases/download/v0.1.0/sampctl-installer.exe
+* https://github.com/sampctl/installer/releases/download/0.2.0/sampctl-installer.exe
 
 If you're conscious of what executables you run on your system, you can check
 the installer's source code [here](https://github.com/sampctl/installer).
