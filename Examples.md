@@ -7,11 +7,6 @@ Pawn Packages. I also contributed a
 [package definition file](Package-Definition-Reference) to a number of popular
 libraries to help early-adopters of the tool use it.
 
-### [Southclaws/ScavengeSurvive](/Southclaws/ScavengeSurvive)
-
-* this is a gamemode package, it also contains a `samp.json` file. It's also
-  undergoing a massive re-structuring so don't attempt to build it yet!
-
 ### [Scavenge and Survive Packages](/ScavengeSurvive)
 
 * this GitHub account contains all the packages that support the Scavenge and
