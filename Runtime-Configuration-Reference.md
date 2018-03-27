@@ -36,8 +36,6 @@ There are additional fields that do not go into the `server.cfg` file, these are
 for controlling sampctl itself.
 
 * `version` The SA:MP server version to use
-* `endpoint` Endpoint URL to download server binaries from - defaults to
-  `http://files.sa-mp.com`
 * `mode` The [Runtime Mode](Runtime-Modes) of the server - only really applies
   to packages
 * `extra` An object containing strings for any additional settings for plugins
