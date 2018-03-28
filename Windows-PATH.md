@@ -2,7 +2,7 @@ Operating systems have "global variables" just like Pawn scripts. One of these v
 
 Here's my Path:
 
-[Imgur](https://i.imgur.com/yBgp9gB.png)
+![Imgur](https://i.imgur.com/yBgp9gB.png)
 
 You can see `C:\Windows\System32` is in `PATH` and in that folder is `notepad.exe` - hence, I can type `notepad` into *any* PowerShell/Command Prompt window and notepad.exe will execute because it's contained within a directory that is present on `PATH`.
 
@@ -14,25 +14,25 @@ Search for "Environment Variables" in the Start menu:
 
 (Similar on Windows 7 or XP, but I don't have screenshots for those systems)
 
-[Imgur](https://i.imgur.com/g5StUZ0.png)
+![Imgur](https://i.imgur.com/g5StUZ0.png)
 
 ## Step 2
 
 Click "Environment Variables" button at the bottom:
 
-[Imgur](https://i.imgur.com/qIPaLlP.png)
+![Imgur](https://i.imgur.com/qIPaLlP.png)
 
 ## Step 3
 
 Locate the `Path` variable in the `User variables` section:
 
-[Imgur](https://i.imgur.com/91surYZ.png)
+![Imgur](https://i.imgur.com/91surYZ.png)
 
 ## Step 4
 
 Click `New` and enter `C:\sampctl\`:
 
-[Imgur](https://i.imgur.com/zWlUaxj.png)
+![Imgur](https://i.imgur.com/zWlUaxj.png)
 
 ## Step 5
 
