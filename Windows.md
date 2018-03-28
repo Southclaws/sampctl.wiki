@@ -63,8 +63,7 @@ If for some reason you can't use Scoop, you can install sampctl by hand.
 1.  Create a directory on your `C:\` drive root named `sampctl`
 2.  A Download a Windows release of sampctl and place the .exe file into the
     `sampctl` directory you created
-3.  Add `C:\sampctl\` to your system PATH (Dead easy, use Google if you're not
-    sure how)
+3.  [Add `C:\sampctl\` to your system PATH](Windows-PATH)
 4.  Open a new shell (PowerShell, Cmd or Bash) and type `sampctl` - if you did
     the above correctly, you'll see the sampctl help text
 
