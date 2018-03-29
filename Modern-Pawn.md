@@ -109,6 +109,10 @@ dependencies lists.
 git tags are how you version code. You can make use of the GitHub releases
 feature to create tags easily through the web interface.
 
+You can also easily release new versions of your libraries by using
+`sampctl package release` which will generate a list of version numbers
+you can choose from for the next release.
+
 ## Private Repositories
 
 Since the sampctl 1.6 branch, private repositories are supported via SSH. HTTP
