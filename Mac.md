@@ -1,4 +1,4 @@
-# Installing
+## Installing
 
 To install on Mac, ensure you have [Homebrew](https://brew.sh/) installed.
 
@@ -8,7 +8,7 @@ Then install `sampctl`:
 brew install Southclaws/sampctl/sampctl
 ```
 
-# Updating
+## Updating
 
 Simply update brew taps then upgrade the app itself:
 

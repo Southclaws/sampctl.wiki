@@ -1,0 +1,11 @@
+{
+  "markdownlint.config": {
+    "MD002": false,
+    "MD013": false,
+    "MD026": false,
+    "MD034": false,
+    "MD040": false,
+    "MD041": false
+  },
+  "prettier.tabWidth": 2
+}

@@ -1,6 +1,6 @@
-# Installing
+## Installing
 
-## Debian/Ubuntu/etc
+### Debian/Ubuntu/etc
 
 To install `sampctl` on Debian/Ubuntu style system via the .deb file, run this:
 
@@ -8,7 +8,7 @@ To install `sampctl` on Debian/Ubuntu style system via the .deb file, run this:
 curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-deb.sh | sh
 ```
 
-## Fedora/CentOS/Red Hat/etc
+### Fedora/CentOS/Red Hat/etc
 
 To install `sampctl` on a Centos/RHEL style system via the .rpm file, run this:
 
@@ -16,7 +16,7 @@ To install `sampctl` on a Centos/RHEL style system via the .rpm file, run this:
 curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-rpm.sh | sh
 ```
 
-## Other
+### Other
 
 I can't create installations for every distribution. If you're using a more
 obscure distribution, no worries! All `sampctl` binaries are statically compiled
@@ -24,7 +24,7 @@ so you can simply download the Linux binary for your architecture from
 [here](https://github.com/Southclaws/sampctl/releases) and drop it into your
 preferred `bin` location.
 
-## Details
+### Details
 
 These scripts simply do the following:
 
@@ -32,7 +32,7 @@ These scripts simply do the following:
 * Runs `wget` on that URL and downloads the .deb file to `tmp.deb`
 * Runs `sudo dpkg -i tmp.deb` to install the package
 
-# Updating
+## Updating
 
 To update, simply follow the installation instructions again. The old binary
 will simply be overwritten.

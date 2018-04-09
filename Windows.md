@@ -1,3 +1,5 @@
+## Installing
+
 Installing `sampctl` on Windows is a simple task and there are a couple of ways
 you can choose from depending on your preferences.
 
@@ -7,17 +9,17 @@ user then use the first method.
 If you're more of a console junkie and you're a fan of Linux tools such as
 aptitude then check out the Scoop method.
 
-## Installing with Wizard (Easiest way)
+### Installing with Wizard (Easiest way)
 
-Crytrax/\_CX and BigETI built an installer for sampctl, this is the easiest and fastest way
-to get sampctl on your Windows machine:
+Crytrax/\_CX and BigETI built an installer for sampctl, this is the easiest and
+fastest way to get sampctl on your Windows machine:
 
 * https://github.com/sampctl/installer/releases/download/0.3.0/sampctl-installer.exe
 
 If you're conscious of what executables you run on your system, you can check
 the installer's source code [here](https://github.com/sampctl/installer).
 
-## Installing with Scoop
+### Installing with Scoop
 
 If you've not head of Scoop.sh before, it's like `apt-get` for Windows.
 
@@ -50,13 +52,13 @@ You can then run `sampctl` from PowerShell, CMD, git-bash, etc. but you will
 need to restart any open terminals if you installed scoop for the first time so
 it is loaded into the `PATH` environment variable properly.
 
-## Installing with Windows Subsystem for Linux
+### Installing with Windows Subsystem for Linux
 
 If you use Windows Subsystem for Linux (WSL) you can simply follow the
 [Linux (Debian/Ubuntu)](Linux) installation instructions. This has not been
 tested by me but I'm told that it works flawlessly.
 
-## Installing Manually
+### Installing Manually
 
 If for some reason you can't use Scoop, you can install sampctl by hand.
 
