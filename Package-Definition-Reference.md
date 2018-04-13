@@ -1,7 +1,7 @@
 Pawn Packages are _described_ by a JSON file in the root directory, this JSON
 file looks like this:
 
-```json
+```json5
 {
   "user": "Southclaws", // your GitHub username
   "repo": "samp-afk-detect", // the GitHub project name
