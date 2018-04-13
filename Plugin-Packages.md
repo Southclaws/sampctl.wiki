@@ -15,7 +15,7 @@ single file from a GitHub Release - these are known by GitHub as "Assets".
 For example, here's a `resources` array that contains two Resource objects which
 correspond to two Assets, one for Windows and one for Linux:
 
-```json
+```json5
 {
   "resources": [
     {
