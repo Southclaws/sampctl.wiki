@@ -1,20 +1,53 @@
-Pawn Packages are described with a JSON or YAML file with the following
-structure:
+Pawn Packages are _described_ by a JSON file in the root directory, this JSON
+file looks like this:
 
 ```json
 {
-    "contributors": ["array of people who contributed to this package"],
-    "website": "forum topic, github page or standalone website",
-    "entry": "entry point script for build (see below)",
-    "output": "output amx for build (see below)",
-    "dependencies": ["list of Dependencies (see below)"],
-    "dev_dependencies": ["list of development dependencies (see below)"],
-    "builds": ["list of Build Configurations (see below)"],
-    "runtime": {"runtime configuration (see below)"},
-    "include_path": "subdirectory that contains includes (see below)",
-    "resources": ["list of Resource objects (see below)"]
+  "user": "Southclaws", // your GitHub username
+  "repo": "samp-afk-detect", // the GitHub project name
+  "contributors": [
+    "Southclaws", // if others helped with the project, list them here
+    "Y_Less"
+  ],
+  "website": "http://forum.sa-mp.com/showthread.php?t=61241", // if you have a website or forum topic, add it here
+  "entry": "test.pwn", // the script that compiles and runs your code
+  "output": "test.amx", // the output AMX when the package is built
+  "dependencies": [
+    "sampctl/samp-stdlib" // other packages this package requires to build properly
+  ],
+  "dev_dependencies": [
+    "pawn-lang/YSI-Includes", // same as above but only for development
+    "ScavengeSurvive/test-boilerplate"
+  ],
+  "builds": [
+    // you can define multiple ways of compiling the code here
+    {
+      "name": "main" // first build is always default
+    },
+    {
+      "name": "unit-tests",
+      "constants": {
+        "RUN_TESTS": "1" // you can declare constant definitions here
+      }
+    }
+  ],
+  "runtime": {
+    "mode": "y_testing" // runtime modes are useful for testing
+  },
+  "include_path": "pawno/include" // if your .inc files aren't in the repository root then declare the path here
 }
 ```
+
+Below is a section for most of the fields in the above example. There is one
+field missing from the example: `resources` which only applies to plugin
+packages, this is covered on the [Plugin Packages](Plugin-Packages) page.
+
+---
+
+## `user` and `repo`
+
+These fields are simply your GitHub username and the repository name. If you're
+not releasing the package open source on GitHub then these don't matter.
 
 ---
 
@@ -28,8 +61,8 @@ These fields are required and there are two use cases for compiling a package:
 ### The package is a gamemode
 
 In this case, you would usually have your Package Definition in the root of your
-server directory (next to `samp.json`/`samp.yaml` and the server binaries) then
-your `entry` would be `gamemodes/MyGamemodeScript.pwn`:
+server directory (next to `samp.json` and the server binaries) then your `entry`
+would be `gamemodes/MyGamemodeScript.pwn`:
 
 ```json
 {
@@ -89,6 +122,8 @@ server release.
 For more information on dependencies, please read the
 [Dependencies](Dependencies) page.
 
+---
+
 ## `dev_dependencies`
 
 This field is the same format as `dependencies`. This field is used for
@@ -125,42 +160,76 @@ pull `samp-stdlib` but _not_ `YSI-Includes` because YSI is only a development
 dependency of `my-package` and because of that, it's not required to _use_ the
 package, only to _run/test_ it.
 
+---
+
 ## `builds`
 
-Builds allows complete customisation of builds for packages. By default, when
-you run `sampctl package build`, sampctl will choose some default settings based
-on the standards that the SA:MP community have adopted. This includes:
+This section allows you to specify the compiler options for the package. It's
+not mandatory and if it's missing from a `pawn.json` and you run
+`sampctl package build`, sampctl will choose some default settings based on the
+standards that the SA:MP community have adopted. This includes:
 
-* Compiler version 3.10.4 by @Zeex
+* Compiler version 3.10.4 from
+  [pawn-lang/compiler](https://github.com/pawn-lang/compiler)
 * Arguments: `-;+`, `-(+`, `-\+`, `-d3`, `-Z+`
 
-The `builds` field is an array of Build Configurations which have the following
-structure:
+The `builds` field is an array of configurations which means you can specify
+multiple sets of options. So you could make a `live` and a `dev` config for your
+gamemode and build with either:
+
+* `sampctl package build dev` for development, perhaps with `-d3`, a faster
+  compile time and a lower `MAX_PLAYERS`
+* `sampctl package build live` for the public server, without `-d3` and all the
+  optimisations active with `-O3`
 
 ```json
 {
-    "name": "the name of the build configuration",
-    "version": "the compiler version to use - default is the latest stable release of pawn-lang/compiler",
-    "workingDir": "the working directory - default is the same directory as the Package Definition file",
-    "args": ["list of arguments such as -l, -a, -d3, etc"],
-    "input": "input .pwn file - overrides the `entry` field of the Package Definition",
-    "output": "output .amx file - overrides the `output` field of the Package Definition",
-    "includes": ["list of additional include directories to be turned in to -i arguments"],
-    "constants": {"list of constant definitions"}
+  "builds": [
+    {
+      "name": "dev",
+      "args": ["-;+", "-(+", "-d3", "-Z+"],
+      "includes": ["./non_github_packages/"],
+      "constants": {
+        "MAX_PLAYERS": "10"
+      }
+    },
+    {
+      "name": "live",
+      "args": ["-;+", "-(+", "-O3", "-Z+"],
+      "includes": ["./non_github_packages/"],
+      "constants": {
+        "MAX_PLAYERS": "250"
+      }
+    }
+  ]
 }
 ```
+
+Below is a description of each field:
+
+### `name`
 
 The `name` field is used to identify the build config when using
 `sampctl package build`. If no build is specified and a package defines multiple
 build configs, the first one is chosen.
 
+### `args`
+
 If `args` is set, the default is completely ignored so if you just want to add
 arguments to the defaults, you must manually specify the defaults too.
+
+### `includes`
 
 `includes` is a list of _directories_ not a list of _files_. Each item in this
 list translates directly to a `-i` flag being passed to the compiler. This is
 useful if you want to specify a custom dependency that is not available on
 GitHub but still include it via `#include <file>` instead of `#include "file"`.
+
+In the example above, there is `"./non_github_packages/"` which means if you
+create a folder in your package directory named `non_github_packages` you can
+drop .inc files in there that aren't available on GitHub.
+
+### `constants`
 
 `constants` allows you to pass compile-time constants. These are the same as
 adding `#define SOMETHING` to the top of your script. For example, you could
@@ -171,39 +240,37 @@ as 10 just for development purposes which would speed up build times.
 
 ## `runtime`
 
-This is a Runtime Configuration and is just an instance of a
-`samp.json`/`samp.yaml` structure. For reference, the
+This is a Runtime Configuration and is just an instance of a `samp.json`
+structure. For reference, the
 [Runtime Configuration Reference](Runtime-Configuration-Reference) page.
 
 This is when you want to pass custom runtime configuration for a
 `sampctl package run`. The main use-case for this is defining plugins so you can
 test libraries that depend on plugins.
 
-If you're writing a gamemode, you probably don't need to use this and can just
-stick with using `samp.json`/`samp.yaml` for your runtime configuration. This is
-aimed at library developers to give them an easy way of testing with a plugin.
+If you're writing a gamemode, you don't need to use this and should use
+`samp.json` for your runtime configuration. This is aimed at library developers
+to give them an easy way of testing with a plugin.
 
-For example, if you wrote a library that had the Streamer plugin as a
-dependency, your Package Definition would look like this:
+For example, if you wrote a plugin then you need to declare that plugin as a
+runtime dependency and the path mirrors the `user`/`repo` fields. This tells
+sampctl that this particular package is a plugin itself.
 
 ```json
 {
+  "user": "Southclaws",
+  "repo": "awesome-samp-plugin",
   "entry": "test.pwn",
   "output": "test.amx",
-  "dependencies": [
-    "sampctl/samp-stdlib",
-    "samp-incognito/samp-streamer-plugin:2.8.2"
-  ],
+  "dependencies": ["sampctl/samp-stdlib"],
   "runtime": {
-    "plugins": ["samp-incognito/samp-streamer-plugin:2.8.2"]
+    "plugins": ["Southclaws/awesome-samp-plugin"]
   }
 }
 ```
 
-Notice how the same dependency string can be used for the `dependencies` field
-(for the include file) and the `plugins` field for executing the code. And as
-long as plugin maintainers keep their GitHub tags and releases up to date, you
-can use the same version tag too.
+This means that any package that depends on this one will know to automatically
+download the plugin when it's run.
 
 ---
 
@@ -222,66 +289,3 @@ so the package definition _must_ contain this:
   "include_path": "src"
 }
 ```
-
----
-
-## `resources`
-
-Resources is a special field for plugin maintainers only. This allows a plugin
-developer to declare that their library also contains some additional files
-necessary for running the built `.amx` that uses their `.inc` file.
-
-This has the following structure:
-
-```json
-{
-    "name": "a regular expression to match the filename of a GitHub release",
-    "platform": "either windows or linux",
-    "archive": "a boolean indicating whether or not the file is an archive or just the binary itself",
-    "includes": ["list of paths to directories that contain .inc files (only if the resource is an archive)"],
-    "plugins": ["list of plugin binaries - either .so or .dll (only if the resource is an archive)"],
-    "files": {"any additional files (only if the resource is an archive)"}
-}
-```
-
-The `name` is important, it must be a valid regular expression and it must match
-at least one filename from GitHub releases. This is used to find the correct
-file to download for the given `platform`. Some plugins (such as the streamer)
-release all their binaries in a single .zip so it's fine if two resource fields
-point to the same file. Please see the
-[Streamer Plugin Package Definition](https://github.com/sampctl/plugins/blob/master/samp-incognito-samp-streamer-plugin.json)
-for an example.
-
-`platform` is simply the platform that this resource is for. Most plugins should
-have _exactly_ two resource objects, one for `linux` and one for `windows`.
-
-`archive` if false means that the resource just points to a raw .so or .dll file
-and it can simply be automatically downloaded to the `plugins` directory without
-any hassle. If it's true, the next few fields are necessary to tell sampctl
-where in the archive the plugin files and any other important things exist.
-
-`includes` is not actually used by `sampctl server *` commands but actually by
-`sampctl package ensure` - it's used for plugins that release their .inc files
-inside the release archives instead of on the repository itself. If your .inc
-file is simply kept in the repository, this field is not necessary.
-
-`plugins` is a list of files inside the archive that are plugin files. Most
-plugins should only list one file, and depending on the `platform` this file
-should be an `.so` for `linux` and a `.dll` for `windows`.
-
-`files` is any other necessary files. This is rarely ever needed. An example of
-this is the MySQL plugin, it requires the `log-core` dynamic library in order to
-run. The structure of this field is simply a string-to-string map where the left
-side are paths _inside_ the archive and the right side are paths _outside_
-relative to the server root:
-
-```json
-{
-  "files": {
-    "log-core.so": "log-core.so"
-  }
-}
-```
-
-Here, the `log-core.so` file is simply kept in the root of the archive, and it's
-target location is the root of the server runtime directory.
