@@ -16,6 +16,12 @@ How you use these tools is via a "Shell" such as PowerShell or Command Prompt. Y
 
 So [check out this tutorial](http://forum.sa-mp.com/showthread.php?t=651240) and start learning how to develop with a terminal!
 
+---
+
+### How do I use Filterscripts with sampctl?
+
+[See this guide for help with filterscripts.](Filterscripts)
+
 ## Common `sampctl package build` Errors
 
 ---
