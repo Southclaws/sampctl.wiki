@@ -1,5 +1,7 @@
 Filterscripts don't have first-class support in sampctl yet ([#55](https://github.com/Southclaws/sampctl/issues/55)) but you can very easily add and build filterscripts as individual packages.
 
+[See this repository](https://github.com/sampctl/filterscripts) for a real example of a server package with a filterscript package.
+
 ## Filterscripts as Packages
 
 Just like libraries and gamemodes, each filterscript is its own package. This may change when multiple build support is added ([#153](https://github.com/Southclaws/sampctl/issues/153)).
