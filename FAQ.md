@@ -6,8 +6,6 @@ running with sampctl with no more questions!
 
 ## Common sampctl Installation/Usage Issues
 
----
-
 ### When I Open sampctl.exe a console opens and closes
 
 I guess you've not used command-line tools before, that's okay! sampctl (and all command-line tools, that includes pawncc.exe) are not intended to be Double-Clicked to be used - there is no graphical user-interface.
@@ -22,9 +20,9 @@ So [check out this tutorial](http://forum.sa-mp.com/showthread.php?t=651240) and
 
 [See this guide for help with filterscripts.](Filterscripts)
 
-## Common `sampctl package build` Errors
-
 ---
+
+## Common `sampctl package build` Errors
 
 ### `fatal error 100: cannot read from file: "a_samp"`
 
@@ -71,8 +69,6 @@ If you want to use libraries like this, you'll have to download them manually or
 ---
 
 ## Maintenance and Updates
-
----
 
 ### How do I update sampctl?
 
