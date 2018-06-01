@@ -112,8 +112,6 @@ so you can safely remove the `gamemodes` field from the `runtime` section
 because it will be automatically filled with `cnr` based on the contents of the
 `output` field.
 
-## Step 3: There is no step 3, that's it!
-
 The finished example file now looks like this:
 
 ```json
@@ -143,3 +141,37 @@ Note the `my_custom_private_plugin` has remained in `plugins` because it's not a
 remote dependency, it's just a file in the plugins folder. This is still valid
 in case you need to use outdated plugins that do not provide Pawn Packages on
 GitHub.
+
+## Step 3: Add `"local": true`
+
+We need to tell sampctl that this package is to be executed locally instead of
+in a temporary runtime area, to do this, simply set the field `local` to `true`
+in `pawn.json`:
+
+```json
+{
+  "user": "Steve123",
+  "repo": "SteveCNR",
+  "entry": "gamemodes/cnr.pwn",
+  "output": "gamemodes/cnr.amx",
+  "local" true,
+  "dependencies": [
+    "sampctl/samp-stdlib",
+    "samp-incognito/samp-streamer-plugin:2.9.3",
+    "Southclaws/pawn-requests:0.6.1"
+  ],
+  "runtime": {
+    "version": "0.3.7",
+    "rcon_password": "turtles",
+    "announce": true,
+    "maxplayers": 32,
+    "port": 8080,
+    "filterscripts": ["admin-system"],
+    "plugins": ["my_custom_private_plugin"]
+  }
+}
+```
+
+## Step 4: Delete `samp.json`
+
+You may now safely delete the `samp.json` file as it's not necessary any more.
