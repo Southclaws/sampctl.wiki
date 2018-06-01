@@ -79,8 +79,8 @@ These fields are required and there are two use cases for compiling a package:
 ### The package is a gamemode
 
 In this case, you would usually have your Package Definition in the root of your
-server directory (next to `samp.json` and the server binaries) then your `entry`
-would be `gamemodes/MyGamemodeScript.pwn`:
+server directory (next the server files like `samp-server.exe` or `samp03svr`)
+then your `entry` would be `gamemodes/MyGamemodeScript.pwn`:
 
 ```json
 {
