@@ -20,8 +20,13 @@ file looks like this:
     "pawn-lang/YSI-Includes", // same as above but only for development
     "ScavengeSurvive/test-boilerplate"
   ],
+  "build": {
+    // this is the compiler configuration section, this is where you can set flags such as -d3 and add new include directories
+    "args": ["-d3", "-;+", "-(+", "-Z+"]
+  },
   "builds": [
-    // you can define multiple ways of compiling the code here
+    // you can also define multiple ways of compiling the code here
+    // usage: sampctl package build <name>
     {
       "name": "main" // first build is always default
     },
@@ -35,6 +40,18 @@ file looks like this:
   "runtime": {
     "mode": "y_testing" // runtime modes are useful for testing
   },
+  "runtimes": [
+    // you can also define multiple ways of running the package
+    // usage: sampctl package run <name>
+    {
+      "name": "dev",
+      "port": 8080
+    },
+    {
+      "name": "prod",
+      "port": 7777
+    }
+  ]
   "include_path": "pawno/include" // if your .inc files aren't in the repository root then declare the path here
 }
 ```
@@ -263,37 +280,15 @@ as 10 just for development purposes which would speed up build times.
 
 ## `runtime`
 
-This is a Runtime Configuration and is just an instance of a `samp.json`
-structure. For reference, the
+This field allows you to configure how the package is run when you use
+`sampctl package run`. This is effectively your `server.cfg` but in beautiful
+JSON format.
+
+For full reference, see the
 [Runtime Configuration Reference](Runtime-Configuration-Reference) page.
 
-This is when you want to pass custom runtime configuration for a
-`sampctl package run`. The main use-case for this is defining plugins so you can
-test libraries that depend on plugins.
-
-If you're writing a gamemode, you don't need to use this and should use
-`samp.json` for your runtime configuration. This is aimed at library developers
-to give them an easy way of testing with a plugin.
-
-For example, if you wrote a plugin then you need to declare that plugin as a
-runtime dependency and the path mirrors the `user`/`repo` fields. This tells
-sampctl that this particular package is a plugin itself.
-
-```json
-{
-  "user": "Southclaws",
-  "repo": "awesome-samp-plugin",
-  "entry": "test.pwn",
-  "output": "test.amx",
-  "dependencies": ["sampctl/samp-stdlib"],
-  "runtime": {
-    "plugins": ["Southclaws/awesome-samp-plugin"]
-  }
-}
-```
-
-This means that any package that depends on this one will know to automatically
-download the plugin when it's run.
+This is mainly used for configuring a server but can also be used for tweaking
+package tests.
 
 ---
 

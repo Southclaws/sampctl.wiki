@@ -125,3 +125,26 @@ relative to the server root:
 
 Here, the `log-core.so` file is simply kept in the root of the archive, and it's
 target location is the root of the server runtime directory.
+
+## `runtime`
+
+You need to declare that plugin as a runtime dependency and the path mirrors the
+`user`/`repo` fields. This tells sampctl that this particular package is a
+plugin itself. Yes, it's weird to think that this means the package depends _on
+itself_ but this is just how it works!
+
+```json
+{
+  "user": "Southclaws",
+  "repo": "awesome-samp-plugin",
+  "entry": "test.pwn",
+  "output": "test.amx",
+  "dependencies": ["sampctl/samp-stdlib"],
+  "runtime": {
+    "plugins": ["Southclaws/awesome-samp-plugin"]
+  }
+}
+```
+
+This means that any package that depends on this one will know to automatically
+download the plugin when it's run.
