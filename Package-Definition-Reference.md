@@ -12,6 +12,7 @@ file looks like this:
   "website": "http://forum.sa-mp.com/showthread.php?t=61241", // if you have a website or forum topic, add it here
   "entry": "test.pwn", // the script that compiles and runs your code
   "output": "test.amx", // the output AMX when the package is built
+  "local": true, // run the package locally in the current directory
   "dependencies": [
     "sampctl/samp-stdlib" // other packages this package requires to build properly
   ],
@@ -85,6 +86,28 @@ your library into that file for unit testing or in-game testing.
 ```
 
 For more information on writing packages, see the [Packages](Packages) page.
+
+---
+
+## `local`
+
+This field was introduced in 1.8 and provides a much easier way to run servers.
+The default value is `false` which is fine for developing libraries.
+
+When `local` is set to `true`, the package will be run in the package directory
+instead of in a temporary runtime area in `~/.samp/runtimes`.
+
+What this means is, when you run `sampctl package run`, the
+`samp-server.exe`/`samp03svr` files (and all their friends) will be put in the
+same directory as the `pawn.json` file and executed there.
+
+This is designed for servers/gamemodes - this is a standard folder layout for
+hosting a SA:MP server.
+
+_Note:_ This feature acts as a replacement to the `samp.json` file and the
+`sampctl server *` commands. If you previously used this file and these commands
+to manage your server, [read this page](samp.json-To-pawn.json) to update your
+configuration.
 
 ---
 
