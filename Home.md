@@ -31,6 +31,8 @@ Additional information for using the tool.
 * [Containers](Containers)
 * [Continuous Integration](Continuous-Integration)
 * [Frequently Asked Questions](FAQ)
+* [Legacy Includes](Legacy-Includes)
+* [Filterscripts](Filterscripts)
 * [Examples](Examples)
 
 ## Internals and Details

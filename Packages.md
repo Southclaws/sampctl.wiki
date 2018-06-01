@@ -16,20 +16,24 @@ from the Pawn community until now.
 ## What Does a Pawn Package Require?
 
 At the most basic level, a GitHub repository with a .inc file in it is a Pawn
-Package. You could add that repository URL to your own Package Definition's
-`dependencies` list and it would probably work perfectly.
+Package.
 
 However, if that repository contained code that required, for example, YSI to
-run properly - it would not work perfectly unless you manually included YSI in
-your own `dependencies` (even if _your_ code did not depend on YSI).
+run properly - it would not work perfectly unless you manually included YSI -
+even if _your_ code did not depend on YSI.
+
+The other problem here is you don't know what other includes are required by a
+released piece of code without either:
+
+* reading the code
+* reading the documentation
+
+And even then the author could forget or accidentally build their library
+against an ancient, outdated version of the include it requires.
 
 To avoid situations like this, all Pawn repositories on GitHub should include a
-[Package Definition File](Package-Definition-Reference) (either `pawn.json` or
-`pawn.yaml` depending on your preference) which would declare a list of
-dependencies.
-
-Once we, as a community, reach that point - writing a library that required
-other code would be trivial!
+[Package Definition File](Package-Definition-Reference) which would declare a
+list of ["dependencies"](Dependencies).
 
 ## Examples
 
