@@ -1,5 +1,4 @@
 You can use sampctl to execute your
-[Server Runtime (`samp.json`/`samp.yaml`)](Servers-Quickstart) or
 [Package (`pawn.json`/`pawn.yaml`)](Packages) inside a _Docker Container_.
 
 ## What is a Docker Container?

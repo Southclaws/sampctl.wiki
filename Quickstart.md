@@ -1,5 +1,6 @@
 Writing a [Pawn Package](Packages) is a simple job, there is a command to help
-you kick-start a new package or turn an existing project into a package:
+you kick-start a new package or turn an existing project (gamemode, library or
+filterscript) into a package:s
 
 ```powershell
 sampctl package init

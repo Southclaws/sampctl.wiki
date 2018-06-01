@@ -1,57 +1,40 @@
-A _Runtime Configuration_ is a `samp.json` or `samp.yaml` file - whichever you
-prefer. It's a JSON or YAML version of the `server.cfg` file you are already
-familiar with.
-
-If your server directory has a Runtime Configuration file in it, the values will
-be used to generate a `server.cfg` file when you use `sampctl server run` or
-`sampctl server ensure`.
+A _Runtime Configuration_ a JSON or YAML version of the `server.cfg` file you
+are already familiar with. These configuration objects are found in the
+[`runtime` field of a `pawn.json` file](Package-Definition-Reference#runtime).
 
 The setting key names are the exact same as
-[the `server.cfg` settings](http://wiki.sa-mp.com/wiki/Server.cfg) the only
-difference is how the `gamemodes` settings are handled.
-
-In `server.cfg` for multiple gamemodes, you have multiple `gamemode#` entries,
-like:
-
-```ini
-gamemode0 sumo
-gamemode1 golf
-gamemode2 tdm
-```
-
-But in JSON-land, this looks like:
-
-```json
-{
-  "gamemodes": ["sumo", "golf", "tdm"]
-}
-```
-
-Currently, there's no way to set the number of times each gamemode will repeat.
-If there is demand for this feature, I will implement it.
+[the `server.cfg` settings](http://wiki.sa-mp.com/wiki/Server.cfg).
 
 ## Additional Settings
 
 There are additional fields that do not go into the `server.cfg` file, these are
 for controlling sampctl itself.
 
-* `version` The SA:MP server version to use
-* `mode` The [Runtime Mode](Runtime-Modes) of the server - only really applies
-  to packages
-* `extra` An object containing strings for any additional settings for plugins
-  for example:
-  ```json
-  {
-    "extra": {
-      "discord_token": "abc123"
-    }
+### `version`
+
+The SA:MP server version to use.
+
+### `mode`
+
+The [Runtime Mode](Runtime-Modes) of the server.
+
+### `extra`
+
+An object containing strings for any additional settings for plugins for
+example:
+
+```json
+{
+  "extra": {
+    "discord_token": "abc123"
   }
-  ```
+}
+```
 
 ## All Possible Settings
 
 | key                 | value type        |
-| ------------------- | ----------------- |
+|---------------------|-------------------|
 | `version`           | string            |
 | `endpoint`          | string            |
 | `mode`              | string            |

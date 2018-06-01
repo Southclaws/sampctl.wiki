@@ -44,8 +44,8 @@ This is where runtimes are held. A runtime is a minimal SA:MP server in a folder
 named after the version. This is what is used when you run a package, the .amx
 file is copied here and executed as a gamemode.
 
-You cannot modify any of the configuration files, `samp.json` or `server.cfg` as
-these are generated whenever a package is run. You can modify the runtime
+You cannot modify any of the configuration files such as `server.cfg` as these
+are generated whenever a package is run. You can modify the runtime
 configuration on a per-package level via the
 [`runtime` field](https://github.com/Southclaws/sampctl/wiki/Package-Definition-Reference#runtime)
 in the Package Definition File.
