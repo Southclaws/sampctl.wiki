@@ -202,79 +202,18 @@ package, only to _run/test_ it.
 
 ---
 
-## `builds`
+## `build`
 
-This section allows you to specify the compiler options for the package. It's
-not mandatory and if it's missing from a `pawn.json` and you run
-`sampctl package build`, sampctl will choose some default settings based on the
-standards that the SA:MP community have adopted. This includes:
+This field allows you to specify the compiler options for when you use
+`sampctl package build` to compile your code.
 
-* Compiler version 3.10.4 from
-  [pawn-lang/compiler](https://github.com/pawn-lang/compiler)
-* Arguments: `-;+`, `-(+`, `-\+`, `-d3`, `-Z+`
+For full reference, see the
+[Build Configuration Reference](Build-Configuration-Reference) page.
 
-The `builds` field is an array of configurations which means you can specify
-multiple sets of options. So you could make a `live` and a `dev` config for your
-gamemode and build with either:
+### `builds`
 
-* `sampctl package build dev` for development, perhaps with `-d3`, a faster
-  compile time and a lower `MAX_PLAYERS`
-* `sampctl package build live` for the public server, without `-d3` and all the
-  optimisations active with `-O3`
-
-```json
-{
-  "builds": [
-    {
-      "name": "dev",
-      "args": ["-;+", "-(+", "-d3", "-Z+"],
-      "includes": ["./non_github_packages/"],
-      "constants": {
-        "MAX_PLAYERS": "10"
-      }
-    },
-    {
-      "name": "live",
-      "args": ["-;+", "-(+", "-O3", "-Z+"],
-      "includes": ["./non_github_packages/"],
-      "constants": {
-        "MAX_PLAYERS": "250"
-      }
-    }
-  ]
-}
-```
-
-Below is a description of each field:
-
-### `name`
-
-The `name` field is used to identify the build config when using
-`sampctl package build`. If no build is specified and a package defines multiple
-build configs, the first one is chosen.
-
-### `args`
-
-If `args` is set, the default is completely ignored so if you just want to add
-arguments to the defaults, you must manually specify the defaults too.
-
-### `includes`
-
-`includes` is a list of _directories_ not a list of _files_. Each item in this
-list translates directly to a `-i` flag being passed to the compiler. This is
-useful if you want to specify a custom dependency that is not available on
-GitHub but still include it via `#include <file>` instead of `#include "file"`.
-
-In the example above, there is `"./non_github_packages/"` which means if you
-create a folder in your package directory named `non_github_packages` you can
-drop .inc files in there that aren't available on GitHub.
-
-### `constants`
-
-`constants` allows you to pass compile-time constants. These are the same as
-adding `#define SOMETHING` to the top of your script. For example, you could
-have two builds, one that defines `MAX_PLAYERS` as 1000 and one that defines it
-as 10 just for development purposes which would speed up build times.
+This is just an array of `build` objects, this allows you to specify multiple
+build configurations and choose them with `sampctl package build <name>`
 
 ---
 
@@ -289,6 +228,11 @@ For full reference, see the
 
 This is mainly used for configuring a server but can also be used for tweaking
 package tests.
+
+### `runtimes`
+
+This is just an array of `runtime` objects, this allows you specify multiple
+runtime configurations and choose one with `sampctl package run <name>`.
 
 ---
 

@@ -1,5 +1,6 @@
-A _Runtime Configuration_ a JSON or YAML version of the `server.cfg` file you
-are already familiar with. These configuration objects are found in the
+A _Runtime Configuration_ is basically a JSON or YAML version of the
+`server.cfg` file you are already familiar with. These configuration objects are
+found in the
 [`runtime` field of a `pawn.json` file](Package-Definition-Reference#runtime).
 
 The setting key names are the exact same as
