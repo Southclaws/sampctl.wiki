@@ -96,8 +96,7 @@ the archive the plugin files and any other important things exist.
 
 ### `includes`
 
-Is not actually used by `sampctl server` commands but actually by
-`sampctl package ensure` - it's used for plugins that release their .inc files
+Used by `sampctl package ensure` for plugins that release their .inc files
 inside the release archives instead of on the repository itself. If your .inc
 file is simply kept in the repository, this field is not necessary.
 

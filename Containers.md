@@ -23,10 +23,9 @@ This means you can use Windows or Mac to:
 
 ## Usage
 
-To run a server or package in a container, simply use the `--container` flag:
+To run a package in a container, simply use the `--container` flag:
 
 ```powershell
-sampctl server run --container
 sampctl package run --container
 ```
 
