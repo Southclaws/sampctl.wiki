@@ -24,7 +24,6 @@ Learn the basics through quick tutorials.
 Additional information for using the tool.
 
 * [`pawn.json`/`pawn.yaml` Reference](Package-Definition-Reference)
-* [`samp.json`/`samp.yaml` Reference](Runtime-Configuration-Reference)
 * [Packages](Packages)
 * [Dependencies](Dependencies)
 * [Runtime Modes](Runtime-Modes)
