@@ -154,7 +154,7 @@ in `pawn.json`:
   "repo": "SteveCNR",
   "entry": "gamemodes/cnr.pwn",
   "output": "gamemodes/cnr.amx",
-  "local" true,
+  "local": true,
   "dependencies": [
     "sampctl/samp-stdlib",
     "samp-incognito/samp-streamer-plugin:2.9.3",
