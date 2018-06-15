@@ -45,7 +45,7 @@ and a `dev` config for your gamemode and build with either:
     },
     {
       "name": "live",
-      "args": ["-;+", "-(+", "-O3", "-Z+"],
+      "args": ["-;+", "-(+", "-O2", "-Z+"],
       "includes": ["./non_github_packages/"],
       "constants": {
         "MAX_PLAYERS": "250"
