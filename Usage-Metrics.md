@@ -13,4 +13,6 @@ Information does include:
 - Some flags (not including those that contain information, such as `--buildFile`)
 - A unique identifier
 
+You can see all the changes that the analytics update introduced here: https://github.com/Southclaws/sampctl/compare/361ad48...97eab72
+
 You may opt out of metrics tracking by setting `metrics` to `false` in `~/.samp/config.json`.
