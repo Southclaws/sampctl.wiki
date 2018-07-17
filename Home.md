@@ -28,6 +28,7 @@ Additional information for using the tool.
 * [Runtime Modes](Runtime-Modes)
 * [Containers](Containers)
 * [Continuous Integration](Continuous-Integration)
+* [Configuration](Configuration)
 * [Frequently Asked Questions](FAQ)
 * [Legacy Includes](Legacy-Includes)
 * [Filterscripts](Filterscripts)
