@@ -51,7 +51,7 @@ file looks like this:
       "name": "prod",
       "port": 7777
     }
-  ]
+  ],
   "include_path": "pawno/include" // if your .inc files aren't in the repository root then declare the path here
 }
 ```
