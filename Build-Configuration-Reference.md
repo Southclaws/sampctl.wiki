@@ -68,6 +68,24 @@ The `name` field is used to identify the build config when using
 `sampctl package build`. If no build is specified and a package defines multiple
 build configs, the first one is chosen.
 
+### `input`
+
+If set, will override the `entry` field in the Package Definition. This allows
+you to specify different input files for different builds. This does not need to
+be used in conjunction with `output` (see below) allowing a single output from
+multiple different inputs.
+
+### `output`
+
+Similar to `input`, replaces the `output` field in the Package Definition. This
+sets the output file for the build. This does not need to be used in conjunction
+with `input` allowing a single input to go to multiple outputs.
+
+### `workingDir`
+
+This path is passed to the compiler's `-D` flag. You should not need to use this
+unless you have a very specific directory layout and specific requirements.
+
 ### `args`
 
 If `args` is set, the default is completely ignored so if you just want to add
