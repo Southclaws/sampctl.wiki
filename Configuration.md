@@ -1,5 +1,8 @@
 Aside from `pawn.json` files, sampctl itself can be configured globally via a
-file or environment variables.
+file or environment variables. In addition to environment variables, sampctl
+will also load `key=value` format variables from a file named `.env` relative to
+the directory it was executed from. This is useful in development but is
+discouraged in production for security reasons.
 
 Inside the [cache directory](Cache), sampctl will search for a `config` file
 which can be either JSON, YAML or TOML. As well this, any of the fields can also
