@@ -51,6 +51,36 @@ sampctl package install sampctl/samp-stdlib:0.3.7-R2-2-1"
 
 ---
 
+### General Compiler Troubleshooting
+
+1. Run your sampctl command with `--verbose` at the end, for example: `sampctl package build --verbose`
+2. At the very end of the (long) output, there will be the following message:
+
+```
+INFO: executing compiler in DIRECTORY as [ENV] [COMMAND]
+```
+
+It's the COMMAND bit you're interested in, in the second set of square brackets. This output will be very long so it's probably best to copy the *entire* thing into Sublime text or an editor of your choice. Remember that there will be a ] at the very end of the command that you must also remove.
+
+Once you've got the command, it should look something like this:
+
+```
+C:/Users/YOURNAME/.samp/pawn/3.10.4/pawncc.exe C:/SERVER_DIRECTORY/gamemodes/barp.pwn -DC:/SERVER_DIRECTORY/gamemodes -oC:/SERVER_DIRECTORY/gamemodes/barp.amx -d3 -;+ -(+ -\+ -Z+ -iC:/SERVER_DIRECTORY/some-include-directory
+```
+
+(Yours will likely be longer, this is just a demonstration, you should have a general idea of what to look for)
+
+Now, you need to run this command on your shell. You should use PowerShell and I will assume Windows here (If you're a Linux or Mac user, reply and I will update this post with an example for your OS). You will need to escape the special characters used for all the flags that are passed to the compiler, this involves enclosing them in ' characters, like so:
+
+```
+C:/Users/YOURNAME/.samp/pawn/3.10.4/pawncc.exe C:/SERVER_DIRECTORY/gamemodes/barp.pwn -DC:/SERVER_DIRECTORY/gamemodes -oC:/SERVER_DIRECTORY/gamemodes/barp.amx '-d3' '-;+' '-(+' '-\+' '-Z+' -iC:/SERVER_DIRECTORY/some-include-directory
+```
+
+Now, run the command in PowerShell and you should see the raw output from the process which will help you (and me!) debug this problem and locate the source.
+
+
+---
+
 ### I Can't find the .inc in a repository
 
 On GitHub, while browsing a repository you can
