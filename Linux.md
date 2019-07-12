@@ -16,6 +16,10 @@ To install `sampctl` on a Centos/RHEL style system via the .rpm file, run this:
 curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-rpm.sh | sh
 ```
 
+### Arch
+
+There is an AUR package available here: https://aur.archlinux.org/packages/sampctl-bin/
+
 ### Other
 
 I can't create installations for every distribution. If you're using a more
