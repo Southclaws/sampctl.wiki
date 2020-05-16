@@ -28,6 +28,9 @@ correspond to two Assets, one for Windows and one for Linux:
       // target platform, either "windows" or "linux"
       "platform": "windows",
 
+      // target server version, either "0.3.7" or "0.3DL" (default is "0.3.7" when not set)
+      "version": "0.3.7",
+
       // a boolean indicating whether or not the file is an archive or just the binary itself
       "archive": true,
 
