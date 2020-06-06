@@ -9,16 +9,6 @@ user then use the first method.
 If you're more of a console junkie and you're a fan of Linux tools such as
 aptitude then check out the Scoop method.
 
-### Installing with Wizard (Easiest way)
-
-Crytrax/\_CX and BigETI built an installer for sampctl, this is the easiest and
-fastest way to get sampctl on your Windows machine:
-
-* https://github.com/sampctl/installer/releases
-
-If you're conscious of what executables you run on your system, you can check
-the installer's source code [here](https://github.com/sampctl/installer).
-
 ### Installing with Scoop
 
 If you've not head of Scoop.sh before, it's like `apt-get` for Windows.
