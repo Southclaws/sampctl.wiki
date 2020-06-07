@@ -3,15 +3,10 @@
 Installing `sampctl` on Windows is a simple task and there are a couple of ways
 you can choose from depending on your preferences.
 
-If you want to get up and running ASAP and you're not much of a PowerShell/CMD
-user then use the first method.
-
-If you're more of a console junkie and you're a fan of Linux tools such as
-aptitude then check out the Scoop method.
-
 ### Installing with Scoop
 
-If you've not head of Scoop.sh before, it's like `apt-get` for Windows.
+If you've not head of [Scoop.sh](https://scoop.sh/) before, it's like `apt-get`
+or `brew` for Windows.
 
 Installing scoop is very easy, first make sure you have allowed PowerShell to
 execute local scripts:
@@ -35,11 +30,8 @@ And installing `sampctl` is another one-liner:
 scoop bucket add southclaws https://github.com/Southclaws/scoops.git; scoop install sampctl
 ```
 
-_if you're **extra lazy** you can concatenate those two lines into one,
-separated by a `;`!_
-
 You can then run `sampctl` from PowerShell, CMD, git-bash, etc. but you will
-need to restart any open terminals if you installed scoop for the first time so
+need to restart any other open terminals if you installed scoop for the first time so
 it is loaded into the `PATH` environment variable properly.
 
 ### Installing with Windows Subsystem for Linux
