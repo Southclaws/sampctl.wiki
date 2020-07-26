@@ -22,7 +22,13 @@ file looks like this:
   ],
   "build": {
     // this is the compiler configuration section, this is where you can set flags such as -d3 and add new include directories
-    "args": ["-d3", "-;+", "-(+", "-Z+"]
+    "args": ["-d3", "-;+", "-(+", "-Z+"],
+    "compiler": {
+      "site": "github.com",
+      "user": "sampctl",
+      "repo": "compilers",
+      "version": "3.10.10"
+    }
   },
   "builds": [
     // you can also define multiple ways of compiling the code here
