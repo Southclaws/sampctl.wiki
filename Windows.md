@@ -53,10 +53,6 @@ If for some reason you can't use Scoop, you can install sampctl by hand.
 
 ## Updating
 
-### Updating with Installer
-
-Just run the installer again.
-
 ### Updating with Scoop
 
 Simply update your scoop metadata then upgrade the sampctl app itself:
