@@ -5,7 +5,7 @@ It's not mandatory and if it's missing from a `pawn.json` and you run
 `sampctl package build`, sampctl will choose some default settings based on the
 standards that the SA:MP community have adopted. This includes:
 
-* Compiler version 3.10.4 from
+* Compiler version 3.10.10 from
   [pawn-lang/compiler](https://github.com/pawn-lang/compiler)
 * Arguments: `-;+`, `-(+`, `-\+`, `-d3`, `-Z+`
 
@@ -13,11 +13,13 @@ Here's an example of a `build` object:
 
 ```json
 {
-  "version": "3.10.7",
   "args": ["-;+", "-(+", "-+", "-d0", "-O2", "-Z+"],
   "includes": ["legacy"],
   "constants": {
     "_DEBUG": "7"
+  },
+  "compiler": {
+    "version": "3.10.10"
   }
 }
 ```
