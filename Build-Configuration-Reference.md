@@ -13,7 +13,7 @@ Here's an example of a `build` object:
 
 ```json
 {
-  "args": ["-;+", "-(+", "-+", "-d0", "-O2", "-Z+"],
+  "args": ["-;+", "-(+", "-+", "-d0", "-O1", "-Z+"],
   "includes": ["legacy"],
   "constants": {
     "_DEBUG": "7"
@@ -47,7 +47,7 @@ and a `dev` config for your gamemode and build with either:
     },
     {
       "name": "live",
-      "args": ["-;+", "-(+", "-O2", "-Z+"],
+      "args": ["-;+", "-(+", "-O1", "-Z+"],
       "includes": ["./non_github_packages/"],
       "constants": {
         "MAX_PLAYERS": "250"
