@@ -1,3 +1,5 @@
+There is a great tutorial written by Vince0789 here: https://vince0789.com/miscellaneous/setting-up-your-environment#github
+
 Writing a [Pawn Package](Packages) is a simple job, there is a command to help
 you kick-start a new package or turn an existing project (gamemode, library or
 filterscript) into a package:
