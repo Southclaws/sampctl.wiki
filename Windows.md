@@ -27,7 +27,7 @@ If you run into issues, make sure you
 And installing `sampctl` is another one-liner:
 
 ```powershell
-scoop bucket add southclaws https://github.com/Southclaws/sampctl.git; scoop install sampctl
+scoop bucket add sampctl https://github.com/Southclaws/sampctl.git; scoop install sampctl
 ```
 
 You can then run `sampctl` from PowerShell, CMD, git-bash, etc. but you will
