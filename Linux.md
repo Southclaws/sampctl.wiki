@@ -5,7 +5,7 @@
 To install `sampctl` on Debian/Ubuntu style system via the .deb file, run this:
 
 ```bash
-curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-deb.sh | sh
+curl https://raw.githubusercontent.com/Southclaws/sampctl/master/scripts/install-deb.sh | sh
 ```
 
 ### Fedora/CentOS/Red Hat/etc
@@ -13,7 +13,7 @@ curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-deb.sh 
 To install `sampctl` on a Centos/RHEL style system via the .rpm file, run this:
 
 ```bash
-curl https://raw.githubusercontent.com/Southclaws/sampctl/master/install-rpm.sh | sh
+curl https://raw.githubusercontent.com/Southclaws/sampctl/master/scripts/install-rpm.sh | sh
 ```
 
 ### Arch
